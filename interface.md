@@ -2,31 +2,29 @@
 
 O Codis segue um layout inspirado em editores modernos, composto por cinco regiões principais.
 
----
+***
 
 ## Layout Geral
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Menu Bar (Arquivo · Editar · Seleção · Exibir · ...)          │
-├────┬────────────┬─────────────────────────────────────────────┤
-│    │            │  Tab Bar                                    │
-│    │            ├─────────────────────────────────────────────┤
-│  A │  Sidebar   │  Breadcrumb                                 │
-│  c │  (Explorer │  ─────────────────────────────────────────  │
-│  t │   Git      │                                             │
-│  i │   Busca    │          Área do Editor                     │
-│  v │   IA       │                                             │
-│  i │   etc.)    │                                             │
-│  t │            ├─────────────────────────────────────────────┤
-│  y │            │  Painel Inferior (Terminal · Output · ...)    │
-│  B │            │                                             │
-│  a ├────────────┴─────────────────────────────────────────────┤
-│  r │            Barra de Status                               │
-└────┴─────────────────────────────────────────────────────────┘
-```
+    ┌──────────────────────────────────────────────────────────────┐
+    │  Menu Bar (Arquivo · Editar · Seleção · Exibir · ...)          │
+    ├────┬────────────┬─────────────────────────────────────────────┤
+    │    │            │  Tab Bar                                    │
+    │    │            ├─────────────────────────────────────────────┤
+    │  A │  Sidebar   │  Breadcrumb                                 │
+    │  c │  (Explorer │  ─────────────────────────────────────────  │
+    │  t │   Git      │                                             │
+    │  i │   Busca    │          Área do Editor                     │
+    │  v │   IA       │                                             │
+    │  i │   etc.)    │                                             │
+    │  t │            ├─────────────────────────────────────────────┤
+    │  y │            │  Painel Inferior (Terminal · Output · ...)    │
+    │  B │            │                                             │
+    │  a ├────────────┴─────────────────────────────────────────────┤
+    │  r │            Barra de Status                               │
+    └────┴─────────────────────────────────────────────────────────┘
 
----
+***
 
 ## Activity Bar (Barra de Atividades)
 
@@ -40,7 +38,7 @@ A Activity Bar é composta por itens **estáticos** (lista fixa em `ITEMS_TOP`/`
 |-------|--------|-------|---|
 | 📁 | Explorer (árvore de arquivos) | `Ctrl+Shift+E` | Sim |
 | 🔍 | Buscar em Arquivos | `Ctrl+Shift+F` | Sim |
-| 🌿 | Source Control ([Git](git.md)) | `Ctrl+Shift+G` | Sim |
+| 🌿 | Source Control ([Git](git)) | `Ctrl+Shift+G` | Sim |
 | ▶ | Executar/Depurar | `Ctrl+Shift+D` | Sim |
 | 🔌 | Extensões (Plugins) | `Ctrl+Shift+X` | Não |
 | `[IA]` | Assistente de IA | `Ctrl+Shift+A` | Não |
@@ -79,9 +77,9 @@ A Activity Bar é composta por itens **estáticos** (lista fixa em `ITEMS_TOP`/`
 
 Clicar no mesmo ícone que está ativo **fecha** a sidebar. O ícone de **Tema** (`Th`) na parte inferior alterna para o próximo tema ciclicamente.
 
-Plugins podem registrar novos itens na Activity Bar via `api.add_sidebar_panel()` (não `register_panel()` - veja [Plugins](plugins.md)).
+Plugins podem registrar novos itens na Activity Bar via `api.add_sidebar_panel()` (não `register_panel()` - veja [Plugins](plugins)).
 
----
+***
 
 ## Sidebar
 
@@ -95,12 +93,12 @@ A sidebar (painel lateral) exibe o conteúdo correspondente ao item selecionado 
 
 Exibe a árvore de arquivos do workspace. Suporta:
 
-- Ícones por tipo de arquivo
-- Indicadores de status Git (modificado, novo, ignorado)
-- Menu de contexto (clicar com botão direito): renomear, excluir, novo arquivo/pasta
-- **Renomear** recusa nomes vazios, `.`/`..`, com `/` ou `\` (e, no Windows, com `< > : " | ? *` ou nomes reservados como `CON`) e nunca sobrescreve um item que já existe. Se o arquivo (ou algum arquivo da pasta renomeada) está aberto em uma aba, a aba passa a apontar para o novo caminho, com linguagem e realce atualizados, e o próximo **Salvar** grava no nome novo.
-- **Copiar/Recortar e Colar** perguntam antes de substituir um arquivo existente (a resposta padrão é "Não") e recusam mesclar pastas. Colar uma cópia na própria pasta cria `nome copy.ext`, `nome copy 2.ext`, e um item recortado só pode ser colado uma vez.
-- Duplo clique para abrir; clique simples para pré-visualizar (peek)
+*   Ícones por tipo de arquivo
+*   Indicadores de status Git (modificado, novo, ignorado)
+*   Menu de contexto (clicar com botão direito): renomear, excluir, novo arquivo/pasta
+*   **Renomear** recusa nomes vazios, `.`/`..`, com `/` ou `\` (e, no Windows, com `< > : " | ? *` ou nomes reservados como `CON`) e nunca sobrescreve um item que já existe. Se o arquivo (ou algum arquivo da pasta renomeada) está aberto em uma aba, a aba passa a apontar para o novo caminho, com linguagem e realce atualizados, e o próximo **Salvar** grava no nome novo.
+*   **Copiar/Recortar e Colar** perguntam antes de substituir um arquivo existente (a resposta padrão é "Não") e recusam mesclar pastas. Colar uma cópia na própria pasta cria `nome copy.ext`, `nome copy 2.ext`, e um item recortado só pode ser colado uma vez.
+*   Duplo clique para abrir; clique simples para pré-visualizar (peek)
 
 Se nenhum workspace estiver aberto, um *placeholder* com botão **Abrir Pasta** é exibido no lugar da árvore.
 
@@ -108,41 +106,41 @@ Se nenhum workspace estiver aberto, um *placeholder* com botão **Abrir Pasta** 
 
 Pesquisa de texto completo em todos os arquivos do workspace. Suporta:
 
-- Filtros de inclusão/exclusão de paths (`*.py`, `!node_modules`)
-- Resultado clicável que abre o arquivo na linha correspondente
-- Respeita `.gitignore` quando `respect_ignore_files = true`
+*   Filtros de inclusão/exclusão de paths (`*.py`, `!node_modules`)
+*   Resultado clicável que abre o arquivo na linha correspondente
+*   Respeita `.gitignore` quando `respect_ignore_files = true`
 
 ### Source Control (Git)
 
-Ver [Git](git.md).
+Ver [Git](git).
 
 ### Assistente de IA
 
-Ver [Assistente de IA](ia.md).
+Ver [Assistente de IA](ia).
 
----
+***
 
 ## Área do Editor
 
 A região central contém:
 
-1. **Tab Bar** - abas de arquivos abertos, com indicador `●` para arquivos modificados.
-2. **Breadcrumb** - caminho completo do arquivo em camadas clicáveis. Pode ser ocultado via **Exibir → Breadcrumbs**. A breadcrumb é limpa automaticamente ao fechar a última aba aberta, não exibindo o caminho do arquivo fechado.
-3. **Search Bar** - barra de busca/substituição flutuante, ativada por `Ctrl+F` ou `Ctrl+H`.
-4. **Container do Editor** - onde os `EditorPane`s são exibidos.
+1.  **Tab Bar** - abas de arquivos abertos, com indicador `●` para arquivos modificados.
+2.  **Breadcrumb** - caminho completo do arquivo em camadas clicáveis. Pode ser ocultado via **Exibir → Breadcrumbs**. A breadcrumb é limpa automaticamente ao fechar a última aba aberta, não exibindo o caminho do arquivo fechado.
+3.  **Search Bar** - barra de busca/substituição flutuante, ativada por `Ctrl+F` ou `Ctrl+H`.
+4.  **Container do Editor** - onde os `EditorPane`s são exibidos.
 
 ### Múltiplas Abas
 
-- `Ctrl+Tab` - próxima aba
-- `Ctrl+Shift+Tab` - aba anterior
-- `Ctrl+W` - fechar aba ativa
-- Ao fechar uma aba com modificações, o Codis pergunta se deseja salvar.
+*   `Ctrl+Tab` - próxima aba
+*   `Ctrl+Shift+Tab` - aba anterior
+*   `Ctrl+W` - fechar aba ativa
+*   Ao fechar uma aba com modificações, o Codis pergunta se deseja salvar.
 
 ### Split Editor
 
 Use **Exibir → Split Editor** (ou o comando na Paleta de Comandos) para abrir o mesmo arquivo em uma segunda aba lado a lado. Cada aba mantém seu próprio estado de cursor e scroll.
 
----
+***
 
 ## Painel Inferior
 
@@ -163,7 +161,7 @@ O painel inferior (bottom panel) contém oito abas:
 
 No modo **K-UI**, cada aba pode ser "despluggada" (`⊞`) para uma janela flutuante independente. Clique com o botão direito em qualquer aba para ver a opção.
 
----
+***
 
 ## Barra de Status
 
@@ -183,16 +181,16 @@ A barra de status inferior exibe (da esquerda para a direita):
 
 Notificações temporárias aparecem no centro da barra de status (ex: "Arquivo salvo", "Lint em execução"). Clicar na área de notificação abre um popup com o **histórico de notificações** recentes da sessão.
 
----
+***
 
 ## Botões de Alternância Flutuantes
 
 Dois pequenos botões flutuantes ficam sempre visíveis sobre a interface:
 
-- **`▶` / `◀`** - na borda esquerda da área do editor, alterna a sidebar.
-- **`▲` / `▼`** - no canto inferior direito (acima da barra de status), alterna o painel inferior.
+*   **`▶` / `◀`** - na borda esquerda da área do editor, alterna a sidebar.
+*   **`▲` / `▼`** - no canto inferior direito (acima da barra de status), alterna o painel inferior.
 
----
+***
 
 ## Barra de Menus
 
@@ -225,7 +223,7 @@ Os dropdowns da barra de menus suportam navegação completa por teclado:
 
 Os dropdowns também fecham automaticamente quando a janela principal é minimizada.
 
----
+***
 
 ## Paleta de Comandos
 

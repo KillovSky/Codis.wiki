@@ -2,7 +2,7 @@
 
 Este guia cobre tudo que você precisa para instalar e rodar o Codis pela primeira vez.
 
----
+***
 
 ## Requisitos
 
@@ -20,11 +20,11 @@ Este guia cobre tudo que você precisa para instalar e rodar o Codis pela primei
 
 No Gerenciador de Pacotes (`python run.py --pip`), a aba **Codis Deps** mostra tudo o que o Codis pode usar, agrupado por finalidade: recursos do editor, linguagens e depuração, qualidade de código, bancos de dados, **compilar o Codis** (PyInstaller) e desenvolvimento. Ela:
 
-- verifica **no ambiente em que o pip instala** (o venv escolhido), sem importar os pacotes, então um módulo que depende de uma biblioteca nativa não trava a lista;
-- mostra a versão instalada, avisa quando está abaixo do mínimo e oferece **Atualizar**;
-- tem conjuntos prontos: **Recursos comuns**, **Essenciais**, **Compilar o Codis** e **Desenvolver no Codis**, sempre pedindo confirmação com a lista exata de pacotes;
-- **nunca instala `python-mpv` nem `python-vlc` em lote**. Esses pacotes precisam da libmpv ou do VLC no sistema (o pip não os instala) e, sem eles, o módulo não carrega. A aba procura a biblioteca no disco e, se faltar, mostra como obtê-la em vez de oferecer a instalação;
-- **Copiar diagnóstico** gera um texto com Python, sistema, Tcl/Tk, Git e o estado de cada dependência, útil para relatar problemas.
+*   verifica **no ambiente em que o pip instala** (o venv escolhido), sem importar os pacotes, então um módulo que depende de uma biblioteca nativa não trava a lista;
+*   mostra a versão instalada, avisa quando está abaixo do mínimo e oferece **Atualizar**;
+*   tem conjuntos prontos: **Recursos comuns**, **Essenciais**, **Compilar o Codis** e **Desenvolver no Codis**, sempre pedindo confirmação com a lista exata de pacotes;
+*   **nunca instala `python-mpv` nem `python-vlc` em lote**. Esses pacotes precisam da libmpv ou do VLC no sistema (o pip não os instala) e, sem eles, o módulo não carrega. A aba procura a biblioteca no disco e, se faltar, mostra como obtê-la em vez de oferecer a instalação;
+*   **Copiar diagnóstico** gera um texto com Python, sistema, Tcl/Tk, Git e o estado de cada dependência, útil para relatar problemas.
 
 | Ferramenta | Instalação | Funcionalidade |
 |---|---|---|
@@ -59,7 +59,7 @@ Nenhuma dessas ferramentas é obrigatória. O Codis funciona sem elas, mas recur
 > dentro do projeto. Um ícone na barra lateral permite restaurar ou excluir
 > permanentemente os arquivos deletados.
 
----
+***
 
 ## Matriz de Compatibilidade
 
@@ -141,7 +141,7 @@ Requisitos: `brew install python@3.12 tcl-tk`.
 
 > **Legenda:** Sim: suportado e testado · Parcial: funcional com limitações · Não: não suportado
 
----
+***
 
 ## Instalação
 
@@ -159,11 +159,11 @@ pip install send2trash                 # só a lixeira nativa
 pip install Pillow markdown            # só K-UI + preview Markdown
 ```
 
-> **Windows:** `pythonw run.py` (sem janela de console)  
-> **Linux/macOS:** `python3 run.py`  
+> **Windows:** `pythonw run.py` (sem janela de console)\
+> **Linux/macOS:** `python3 run.py`\
 > **Alternativo:** `python -m src`
 
----
+***
 
 ## Primeiro Uso - Wizard de Configuração
 
@@ -187,7 +187,7 @@ Na janela do wizard, a rolagem funciona com o mouse no Windows, no macOS e no Li
 
 Após o wizard, as configurações são salvas em `~/.codis/config.json`. Para reexibir o wizard, delete `config.json` e reinicie o Codis.
 
----
+***
 
 ## Abrindo via Linha de Comando
 
@@ -197,69 +197,67 @@ python run.py caminho/para/minha-pasta/         # workspace
 python run.py arquivo1.py arquivo2.js           # múltiplos arquivos
 ```
 
----
+***
 
 ## Tela de Boas-Vindas
 
 Após o wizard (ou nas execuções seguintes), a **Tela de Boas-Vindas** exibe:
 
-- Ações rápidas: Novo Arquivo, Abrir Arquivo, Abrir Pasta
-- Lista de arquivos e pastas recentes (até 20 entradas armazenadas em `config.json`, mas a Welcome Screen exibe apenas as 12 mais recentes)
-- Opção de clonar repositório Git diretamente
+*   Ações rápidas: Novo Arquivo, Abrir Arquivo, Abrir Pasta
+*   Lista de arquivos e pastas recentes (até 20 entradas armazenadas em `config.json`, mas a Welcome Screen exibe apenas as 12 mais recentes)
+*   Opção de clonar repositório Git diretamente
 
-Com o **K-UI ativo**, a tela de boas-vindas transforma-se em um cosmos completo com sistema solar de arquivos, cada arquivo recente orbitando como planeta. Ver [K-UI](kui.md).
+Com o **K-UI ativo**, a tela de boas-vindas transforma-se em um cosmos completo com sistema solar de arquivos, cada arquivo recente orbitando como planeta. Ver [K-UI](kui).
 
 A tela pode ser reexibida a qualquer momento via **Ajuda → Tela de Boas-Vindas**.
 
----
+***
 
 ## Estrutura de Diretórios
 
 Ao iniciar, o Codis cria automaticamente em `~/.codis/`:
 
-```
-~/.codis/
-├── config.json          ← Configurações do usuário
-├── session.json         ← Sessão (arquivos abertos, workspace)
-├── keybindings.json     ← Atalhos personalizados
-├── plugins/             ← Plugins instalados
-├── snippets/            ← Snippets personalizados por linguagem
-├── themes/              ← Criado na inicialização, reservado para uso futuro (não escaneado automaticamente; temas customizados são registrados via plugin com `api.register_theme()`)
-├── skills/              ← Skills de IA personalizadas (.md)
-├── plugin_data/         ← Storage persistente por plugin
-├── trash/               ← Pseudo-lixeira (usada quando send2trash ausente)
-├── notes_*.txt          ← Notas de sessão por workspace
-└── trusted_plugins.json ← Lista de plugins confiáveis
-```
+    ~/.codis/
+    ├── config.json          ← Configurações do usuário
+    ├── session.json         ← Sessão (arquivos abertos, workspace)
+    ├── keybindings.json     ← Atalhos personalizados
+    ├── plugins/             ← Plugins instalados
+    ├── snippets/            ← Snippets personalizados por linguagem
+    ├── themes/              ← Criado na inicialização, reservado para uso futuro (não escaneado automaticamente; temas customizados são registrados via plugin com `api.register_theme()`)
+    ├── skills/              ← Skills de IA personalizadas (.md)
+    ├── plugin_data/         ← Storage persistente por plugin
+    ├── trash/               ← Pseudo-lixeira (usada quando send2trash ausente)
+    ├── notes_*.txt          ← Notas de sessão por workspace
+    └── trusted_plugins.json ← Lista de plugins confiáveis
 
----
+***
 
 ## Restauração de Sessão
 
 A restauração automática está **desativada por padrão**. Para ativar:
 
-1. Abra **Arquivo → Configurações** (`Ctrl+,`)
-2. Ative a opção `session_restore`
+1.  Abra **Arquivo → Configurações** (`Ctrl+,`)
+2.  Ative a opção `session_restore`
 
 Com ela ativa, o Codis reabrirá automaticamente o workspace e os arquivos da sessão anterior ao reiniciar, voltando para a aba que estava ativa (a escolha é feita pelo arquivo, então continua certa mesmo que alguma aba sem nome ou arquivo apagado mude as posições).
 
----
+***
 
 ## Recuperação de Alterações Não Salvas
 
 Independente da restauração de sessão, o Codis protege o que você digitou e ainda não salvou. A cada `recovery_interval` segundos (20 por padrão), os arquivos com alterações pendentes, **inclusive abas sem nome**, são copiados para `~/.codis/recovery/`. A cópia roda em segundo plano e só grava o que mudou.
 
-- **Saída normal:** as cópias são apagadas. Ao salvar um arquivo, a cópia dele também some.
-- **Queda, travamento ou falta de energia:** na próxima abertura o Codis mostra o diálogo **Recuperar alterações não salvas**, com os arquivos marcados. Você escolhe **Restaurar selecionados**, **Descartar tudo** ou **Agora não** (a oferta volta na próxima vez).
-- **Nada é sobrescrito em silêncio:** o texto recuperado volta como alteração pendente, e o arquivo em disco só muda quando você salvar. Se o arquivo foi alterado por outra ferramenta depois da cópia, ou foi apagado, o conteúdo abre em uma aba nova com o sufixo "(recuperado)".
-- Várias janelas do Codis podem ficar abertas ao mesmo tempo: cada uma guarda suas cópias separadas, e só as de processos que não existem mais são oferecidas para recuperação.
-- Arquivos acima de 5 milhões de caracteres não são copiados, e o total guardado é limitado a 40 milhões.
+*   **Saída normal:** as cópias são apagadas. Ao salvar um arquivo, a cópia dele também some.
+*   **Queda, travamento ou falta de energia:** na próxima abertura o Codis mostra o diálogo **Recuperar alterações não salvas**, com os arquivos marcados. Você escolhe **Restaurar selecionados**, **Descartar tudo** ou **Agora não** (a oferta volta na próxima vez).
+*   **Nada é sobrescrito em silêncio:** o texto recuperado volta como alteração pendente, e o arquivo em disco só muda quando você salvar. Se o arquivo foi alterado por outra ferramenta depois da cópia, ou foi apagado, o conteúdo abre em uma aba nova com o sufixo "(recuperado)".
+*   Várias janelas do Codis podem ficar abertas ao mesmo tempo: cada uma guarda suas cópias separadas, e só as de processos que não existem mais são oferecidas para recuperação.
+*   Arquivos acima de 5 milhões de caracteres não são copiados, e o total guardado é limitado a 40 milhões.
 
 Se você fechar o Codis depois de uma falha ao salvar (por exemplo, disco cheio) e escolher sair mesmo assim, as cópias são mantidas e oferecidas na próxima abertura em vez de apagadas.
 
 Para desligar, defina `recovery_enabled` como `false` em **Configurações → Salvamento**.
 
----
+***
 
 ## Executando os Testes
 
@@ -271,18 +269,18 @@ pytest tests/ --cov=src --cov-report=term-missing
 
 A suíte roda **headless** (sem display gráfico), adequada para CI/CD. Ver [tests/README.md](../tests/README.md) para documentação completa.
 
----
+***
 
 ## Próximos Passos
 
-- [Interface](interface.md) - conheça o layout completo da UI
-- [Editor](editor.md) - recursos do editor de código
-- [Atalhos](atalhos.md) - referência rápida de atalhos
-- [K-UI](kui.md) - ative o modo visual holográfico
-- [Temas](temas.md) - personalize a aparência
-- [Configurações](configuracoes.md) - todas as opções disponíveis
+*   [Interface](interface) - conheça o layout completo da UI
+*   [Editor](editor) - recursos do editor de código
+*   [Atalhos](atalhos) - referência rápida de atalhos
+*   [K-UI](kui) - ative o modo visual holográfico
+*   [Temas](temas) - personalize a aparência
+*   [Configurações](configuracoes) - todas as opções disponíveis
 
----
+***
 
 ## Modos Standalone
 
@@ -331,4 +329,4 @@ python run.py --paint
 
 Cada modo carrega apenas as dependências necessárias (tema, i18n, configuração) e abre uma janela autônoma. Fechar a janela encerra o processo.
 
-→ [Documentação completa dos modos standalone](recursos-exclusivos.md#modos-standalone)
+→ [Documentação completa dos modos standalone](recursos-exclusivos#modos-standalone)

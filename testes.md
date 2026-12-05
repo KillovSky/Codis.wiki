@@ -1,8 +1,8 @@
 # Testes
 
-O Codis possui uma suíte de testes automatizados projetada para rodar completamente **headless** (sem display gráfico), permitindo que todo o CI/CD execute em runners Linux sem configuração especial. **1.954 casos** em 81 arquivos cobrem os subsistemas mais críticos - eventos, transformações de texto, IA, sintaxe das 25 linguagens, LSP, providers, plugins, diff, atualizador, chat, terminal e roteamento standalone.
+O Codis possui uma suíte de testes automatizados projetada para rodar completamente **headless** (sem display gráfico), permitindo que todo o CI/CD execute em runners Linux sem configuração especial. **2.490 casos** em 101 arquivos cobrem os subsistemas mais críticos - eventos, transformações de texto, IA, sintaxe das 25 linguagens, LSP, providers, plugins, diff, atualizador, chat, terminal e roteamento standalone.
 
----
+***
 
 ## Executar os Testes
 
@@ -43,7 +43,7 @@ pytest tests/ --ignore=tests/test_ia_providers.py
 pytest tests/ -q
 ```
 
----
+***
 
 ## Inventário por Arquivo
 
@@ -153,9 +153,9 @@ Lista tirada da coleta do pytest. A coluna de módulos mostra os `src.*` que cad
 | `test_doctor.py` | - | 3 |
 | **Total (100 arquivos)** | | **2.466** |
 
-> Os 328 testes de `tests_gui/` (33 arquivos) exigem display real e **não** entram no total acima. `test_chat_mqtt_ws.py` e `test_chat_ws_adapters.py` (11 casos) só rodam com `websockets` instalado; sem ele, o pytest coleta 2.355 casos.
+> Os 337 testes de `tests_gui/` (34 arquivos) exigem display real e **não** entram no total acima. `test_chat_mqtt_ws.py` e `test_chat_ws_adapters.py` (11 casos) só rodam com `websockets` instalado.
 
----
+***
 
 ## Cobertura por Subsistema
 
@@ -178,7 +178,7 @@ Lista tirada da coleta do pytest. A coluna de módulos mostra os `src.*` que cad
 
 > **Por que a cobertura global é baixa?** O projeto tem ~50 000 statements de código UI/Tkinter que só executam com display gráfico real. A cobertura dos módulos de **lógica pura** - events (94%), diff (94%), theme (81%), LSP, IA, plugins - é significativamente maior e reflete a qualidade real da suíte headless.
 
----
+***
 
 ## Como a Suíte Funciona
 
@@ -194,15 +194,15 @@ O stub `_W` (widget base) salva todos os kwargs recebidos em `__init__` e os ret
 
 A fixture `isolated_config_dir` (com `autouse=True`) redireciona `CONFIG_DIR` e `CONFIG_FILE` para um diretório temporário único por teste. Isso garante que:
 
-- Os testes nunca leem nem escrevem na configuração real do usuário (`~/.codis/`)
-- Cada teste começa com estado limpo
-- Testes paralelos não interferem entre si
+*   Os testes nunca leem nem escrevem na configuração real do usuário (`~/.codis/`)
+*   Cada teste começa com estado limpo
+*   Testes paralelos não interferem entre si
 
 ### Sem dependências de rede
 
 Testes de provedores de IA verificam apenas comportamento de erro, cancelamento e configuração - sem fazer chamadas reais para Anthropic, OpenAI, Google ou Ollama. Testes de LSP verificam apenas a estrutura das mensagens JSON-RPC, não se comunicam com servers reais.
 
----
+***
 
 ## Fixtures Disponíveis
 
@@ -215,66 +215,64 @@ Documentadas em `conftest.py`, disponíveis em todos os arquivos de teste via in
 | `tmp_js_file` | `function` | Arquivo `.js` temporário com código JavaScript de exemplo |
 | `mock_workspace` | `function` | Pasta temporária com `main.py`, `utils.py`, `requirements.txt` e `README.md` |
 
----
+***
 
 ## Convenções de Código de Teste
 
-- **Classes de teste** agrupam casos relacionados: `class TestGetSet`, `class TestPersistence`.
-- **Fixtures de escopo de função** garantem isolamento total entre testes.
-- **Mocks mínimos** - `unittest.mock.MagicMock` apenas quando necessário, preferindo testar a lógica real.
-- **Mensagens de asserção em português**, consistentes com o padrão do projeto.
-- **Nomes descritivos**: `test_diff_empty_strings_returns_empty_hunks` é melhor que `test_edge_case_1`.
-- **threading.Event** para sincronizar testes assíncronos com timeout explícito.
+*   **Classes de teste** agrupam casos relacionados: `class TestGetSet`, `class TestPersistence`.
+*   **Fixtures de escopo de função** garantem isolamento total entre testes.
+*   **Mocks mínimos** - `unittest.mock.MagicMock` apenas quando necessário, preferindo testar a lógica real.
+*   **Mensagens de asserção em português**, consistentes com o padrão do projeto.
+*   **Nomes descritivos**: `test_diff_empty_strings_returns_empty_hunks` é melhor que `test_edge_case_1`.
+*   **threading.Event** para sincronizar testes assíncronos com timeout explícito.
 
----
+***
 
 ## Adicionar Novos Testes
 
-1. Crie `tests/test_seu_modulo.py`
-2. Importe o stub de Tkinter via `conftest.py` automaticamente (não precisa fazer nada)
-3. Use as fixtures disponíveis para isolamento
-4. Agrupe casos em classes por funcionalidade
-5. Execute localmente: `pytest tests/test_seu_modulo.py -v`
+1.  Crie `tests/test_seu_modulo.py`
+2.  Importe o stub de Tkinter via `conftest.py` automaticamente (não precisa fazer nada)
+3.  Use as fixtures disponíveis para isolamento
+4.  Agrupe casos em classes por funcionalidade
+5.  Execute localmente: `pytest tests/test_seu_modulo.py -v`
 
 Pull requests que adicionam features devem incluir testes cobrindo o caminho feliz e pelo menos um caso de erro esperado.
 
----
+***
 
 ## Áreas Sem Cobertura Atual
 
 As seguintes áreas ainda não têm testes automatizados e são alvo do roadmap:
 
-- `src/ui/` - painéis e widgets de UI (exceto K-UI e alguns painéis como calculadora e embed)
-- `src/ia/iaspace.py` - UI do painel de IA
-- `src/ia/toolbox.py` - execução das 40 ferramentas (requer mocks de I/O complexos)
-- `src/standalone.py` - funções `run_*` individuais (abrem janelas Tkinter)
-- Testes de integração (múltiplos subsistemas juntos)
-- Testes de performance (tempo de carregamento, uso de memória)
+*   `src/ui/` - painéis e widgets de UI (exceto K-UI e alguns painéis como calculadora e embed)
+*   `src/ia/iaspace.py` - UI do painel de IA
+*   `src/ia/toolbox.py` - execução das 40 ferramentas (requer mocks de I/O complexos)
+*   `src/standalone.py` - funções `run_*` individuais (abrem janelas Tkinter)
+*   Testes de integração (múltiplos subsistemas juntos)
+*   Testes de performance (tempo de carregamento, uso de memória)
 
 Contribuições de testes para essas áreas são especialmente bem-vindas. Veja [CONTRIBUTING.md](../CONTRIBUTING.md) para o fluxo de pull request.
 
----
+***
 
 ## CI/CD
 
-A suíte roda automaticamente no GitHub Actions (job `quality` do `pipeline.yml`) a cada push e pull request que mude código, em paralelo ao build. Veja [wiki/builds.md](builds.md) para detalhes dos workflows.
+A suíte roda automaticamente no GitHub Actions (job `tests` do `ci.yml`, em Python 3.12 e 3.13) a cada push e pull request que mude código, em paralelo ao build. Veja [wiki/builds.md](builds) para detalhes dos workflows.
 
-```
-pytest tests/ --cov=src --cov-report=xml --junit-xml=test-results.xml
-```
+    pytest tests/ --cov=src --cov-report=xml --junit-xml=test-results.xml
 
 O CI **falha** se qualquer teste falhar - isso é intencional. Relatórios de cobertura são publicados como artefatos de cada run para acompanhamento de tendência ao longo do tempo.
 
----
+***
 
 ## Testes do Navegador Remoto e da escala da interface
 
-- `tests/test_remote_adapters.py` - parsers puros (ls, LIST Unix/IIS, índices Apache/nginx, URLs) e protocolos contra **servidores reais** levantados em threads: `http.server`, `pyftpdlib` (FTP) e `wsgidav`+`cheroot` (WebDAV). São pulados se as bibliotecas não estiverem instaladas (`pip install pyftpdlib wsgidav cheroot`).
-- SSH real é opcional: com um `sshd` local de teste, exporte `CODIS_TEST_SSH="127.0.0.1:2222:usuario:senha"` (a pasta `~/proj` do usuário precisa ter `a.txt`, `2024` e `dir with space/`) antes de rodar o pytest.
-- `tests_gui/test_remote_browser_panel.py` - painel com servidor em memória (respostas fora de ordem, conflito, falha de upload, sync ao salvar) e um teste ponta a ponta com FTP real.
-- `tests_gui/test_update_dialog.py` - diálogo de atualização: botões sempre visíveis (inclusive no tamanho mínimo), tema ttk intacto, modos por tipo de instalação e fluxo de reinício.
-- `tests_gui/test_editor_giant.py` - modo arquivo gigante no editor real: ir para linha, barra de rolagem sobre o arquivo todo, inserir e apagar linhas sem corromper o arquivo e linha enorme que só é truncada na tela.
-- `tests_gui/test_launcher_panel.py` - tela inicial: grade, busca, clique, menu de contexto, rolagem, relayout e temas claro/escuro.
-- `tests_gui/test_plugin_panel.py` - painel de plugins com plugins instalados (regressão do `AttributeError` ao abrir) e `after_alive`.
-- `tests_gui/test_git_panel_status.py` - stash no painel Git com repositório real.
-- `tests_gui/test_ui_scale.py` - escala da interface (sem acúmulo, widgets novos, barras fixas, Treeview).
+*   `tests/test_remote_adapters.py` - parsers puros (ls, LIST Unix/IIS, índices Apache/nginx, URLs) e protocolos contra **servidores reais** levantados em threads: `http.server`, `pyftpdlib` (FTP) e `wsgidav`+`cheroot` (WebDAV). São pulados se as bibliotecas não estiverem instaladas (`pip install pyftpdlib wsgidav cheroot`).
+*   SSH real é opcional: com um `sshd` local de teste, exporte `CODIS_TEST_SSH="127.0.0.1:2222:usuario:senha"` (a pasta `~/proj` do usuário precisa ter `a.txt`, `2024` e `dir with space/`) antes de rodar o pytest.
+*   `tests_gui/test_remote_browser_panel.py` - painel com servidor em memória (respostas fora de ordem, conflito, falha de upload, sync ao salvar) e um teste ponta a ponta com FTP real.
+*   `tests_gui/test_update_dialog.py` - diálogo de atualização: botões sempre visíveis (inclusive no tamanho mínimo), tema ttk intacto, modos por tipo de instalação e fluxo de reinício.
+*   `tests_gui/test_editor_giant.py` - modo arquivo gigante no editor real: ir para linha, barra de rolagem sobre o arquivo todo, inserir e apagar linhas sem corromper o arquivo e linha enorme que só é truncada na tela.
+*   `tests_gui/test_launcher_panel.py` - tela inicial: grade, busca, clique, menu de contexto, rolagem, relayout e temas claro/escuro.
+*   `tests_gui/test_plugin_panel.py` - painel de plugins com plugins instalados (regressão do `AttributeError` ao abrir) e `after_alive`.
+*   `tests_gui/test_git_panel_status.py` - stash no painel Git com repositório real.
+*   `tests_gui/test_ui_scale.py` - escala da interface (sem acúmulo, widgets novos, barras fixas, Treeview).

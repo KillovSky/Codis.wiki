@@ -2,7 +2,7 @@
 
 O sistema de atualização do Codis (`src/updater/`) é modular e usa apenas a stdlib: faz **backup antes de qualquer mudança**, aceita cancelamento a qualquer momento e restaura o backup se algo falhar. O diálogo de atualização (`src/updater/dialog.py`, aberto por `open_update_dialog`) mostra progresso, changelog e a escolha do modo.
 
----
+***
 
 ## Modos de Atualização
 
@@ -19,7 +19,7 @@ Todos os modos passam por `UpdateManager.update(mode)` e devolvem um `UpdateResu
 
 Os estados possíveis de um resultado (`UpdateStatus`) são `UP_TO_DATE`, `UPDATE_AVAILABLE`, `SUCCESS`, `PENDING_RESTART`, `ERROR` e `CANCELLED`.
 
----
+***
 
 ## Arquitetura
 
@@ -31,7 +31,7 @@ Os estados possíveis de um resultado (`UpdateStatus`) são `UP_TO_DATE`, `UPDAT
 | `UpdateResult` / `ReleaseInfo` / `UpdateMode` / `UpdateStatus` | `result.py` | Dataclasses e enums. `UpdateResult.ok` e `.update_available` são propriedades calculadas |
 | `UpdateDialog` | `dialog.py` | Interface Tkinter com visual consistente com o K-UI |
 
----
+***
 
 ## Proteção de Dados
 
@@ -48,7 +48,7 @@ Os caminhos em `_PROTECTED` (`manager.py`) são verificados antes de qualquer es
 | `snippets` | Snippets personalizados |
 | `logs` | Arquivos de log |
 
----
+***
 
 ## API
 
@@ -107,16 +107,16 @@ with BackupManager(Path("/caminho/para/codis")) as bm:
 # Sem exceção -> cleanup() remove o backup temporário
 ```
 
----
+***
 
 ## Segurança: Backup → Aplicar → Confirmar → Limpar
 
-1. **Backup automático:** `BackupManager.create()` copia o diretório do app para um diretório temporário (sem `__pycache__` nem `.pyc`).
-2. **Aplicação com checagem de cancelamento:** o evento `_cancelled` é verificado a cada arquivo; se cancelado, a operação para e o backup é restaurado.
-3. **Confirmação:** só após todas as operações terminarem, `backup.cleanup()` remove o snapshot.
-4. **Rollback em falha:** qualquer exceção dispara `restore()` + `cleanup()` e o erro vira `UpdateStatus.ERROR`.
+1.  **Backup automático:** `BackupManager.create()` copia o diretório do app para um diretório temporário (sem `__pycache__` nem `.pyc`).
+2.  **Aplicação com checagem de cancelamento:** o evento `_cancelled` é verificado a cada arquivo; se cancelado, a operação para e o backup é restaurado.
+3.  **Confirmação:** só após todas as operações terminarem, `backup.cleanup()` remove o snapshot.
+4.  **Rollback em falha:** qualquer exceção dispara `restore()` + `cleanup()` e o erro vira `UpdateStatus.ERROR`.
 
----
+***
 
 ## Configuração
 
@@ -127,7 +127,7 @@ Sem token, a API do GitHub permite 60 requisições por hora por IP; com um PAT,
 | `github_token` | string | `""` | PAT do GitHub. Vazio = sem autenticação |
 | `auto_check_updates` | bool | `true` | Verifica silenciosamente ao iniciar |
 
----
+***
 
 ## Testes
 
@@ -157,4 +157,4 @@ pytest tests/test_updater.py -v
 | `TestOverwriteFromDir` | 2 |
 | `TestClearPycache` | 2 |
 
-Veja também [Builds & Empacotamento](builds.md) e [Arquitetura](arquitetura.md).
+Veja também [Builds & Empacotamento](builds) e [Arquitetura](arquitetura).

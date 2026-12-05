@@ -2,15 +2,15 @@
 
 O Codis integra um painel de chat com IA diretamente na sidebar. Suporta múltiplos provedores, streaming de respostas, ferramentas de contexto e skills personalizáveis.
 
----
+***
 
 ## Abrindo o Painel de IA
 
-- **Activity Bar** → ícone `[IA]`
-- **Menu Exibir** → "Assistente IA"
-- `Ctrl+Shift+A`
+*   **Activity Bar** → ícone `[IA]`
+*   **Menu Exibir** → "Assistente IA"
+*   `Ctrl+Shift+A`
 
----
+***
 
 ## Provedores Suportados
 
@@ -27,13 +27,13 @@ O provedor **OpenAI Compatible** funciona com: LM Studio, Jan, Groq, Together AI
 
 ### Configurando um Provedor
 
-1. No painel de IA, clique no ícone de configuração () ao lado do seletor de provedor.
-2. Insira a chave de API, modelo e URL base (quando aplicável).
-3. Clique em **Testar** para verificar a conectividade.
+1.  No painel de IA, clique no ícone de configuração () ao lado do seletor de provedor.
+2.  Insira a chave de API, modelo e URL base (quando aplicável).
+3.  Clique em **Testar** para verificar a conectividade.
 
 As configurações de cada provedor são salvas em `config.json`.
 
----
+***
 
 ## Contexto de Código
 
@@ -56,7 +56,7 @@ caminho relativo, linguagem, imports/includes do arquivo (para entender suas dep
 
 Com esse contexto automático, o modelo normalmente **não precisa perguntar** em qual workspace está, qual arquivo foi aberto, qual linguagem é usada ou como o projeto se estrutura - ele já recebe isso de forma implícita em cada requisição.
 
----
+***
 
 ## Skills (Ações Rápidas)
 
@@ -99,7 +99,7 @@ Instruções detalhadas para o modelo...
 
 Skills do usuário aparecem no seletor após as skills padrão.
 
----
+***
 
 ## Ferramentas de Contexto (Tool Use)
 
@@ -123,7 +123,7 @@ O painel de IA usa *function calling* para que o modelo possa agir sobre o works
 
 No total, são **40 ferramentas** disponíveis ao agente, cobrindo leitura de contexto, edição, execução de comandos, integração Git, inicialização de projetos e instalação de dependências - um nível de capacidade comparável a assistentes como Cursor ou Zed Agent.
 
----
+***
 
 ## Approval Gate (Aprovação de Ações)
 
@@ -139,7 +139,7 @@ O **Approval Gate** (`src/ia/approval_gate.py`) pausa a execução da IA e exige
 
 Quando uma ação cai em MEDIUM ou acima, o painel de IA exibe um card de aprovação descrevendo exatamente o que será feito (arquivo afetado, comando exato, diff da escrita) antes de qualquer execução real. O usuário pode aprovar, rejeitar, ou - no **Modo Agente** (tarefas multi-passo autônomas) - configurar um nível de confiança que aprova automaticamente certas categorias por sessão.
 
----
+***
 
 ## Streaming
 
@@ -147,7 +147,7 @@ As respostas do modelo são exibidas em streaming - o texto aparece progressivam
 
 Para cancelar uma resposta em andamento, clique no botão **✕ Cancelar**.
 
----
+***
 
 ## Inserir Código no Editor
 
@@ -155,10 +155,10 @@ Quando a resposta do modelo contém blocos de código (` ```linguagem ... ``` `)
 
 Dois botões aparecem após a resposta:
 
-- **Copiar** - copia o código para o clipboard.
-- **⤵ Inserir no Editor** - abre um diálogo de diff (`DialDiff`) mostrando as diferenças entre o código atual e o código sugerido pela IA. Você pode aceitar, rejeitar ou editar antes de aplicar.
+*   **Copiar** - copia o código para o clipboard.
+*   **⤵ Inserir no Editor** - abre um diálogo de diff (`DialDiff`) mostrando as diferenças entre o código atual e o código sugerido pela IA. Você pode aceitar, rejeitar ou editar antes de aplicar.
 
----
+***
 
 ## Histórico de Chat
 
@@ -166,31 +166,31 @@ Cada sessão mantém um histórico de mensagens que é enviado ao modelo a cada 
 
 Para iniciar uma nova conversa do zero, clique em **Limpar Histórico**.
 
----
+***
 
 ## Configuração Inline de Provedor
 
 Clique no botão **Configurar** ao lado do seletor de provedor para abrir um painel inline de configuração. Os campos disponíveis variam por provedor:
 
-- **Anthropic / OpenAI / Gemini:** chave de API + modelo
-- **OpenAI Compatible:** chave de API (opcional) + URL base + modelo
-- **Ollama:** URL base (padrão: `http://localhost:11434`) + modelo
-- **LocalLib:** caminho do modelo GGUF + parâmetros de inferência
+*   **Anthropic / OpenAI / Gemini:** chave de API + modelo
+*   **OpenAI Compatible:** chave de API (opcional) + URL base + modelo
+*   **Ollama:** URL base (padrão: `http://localhost:11434`) + modelo
+*   **LocalLib:** caminho do modelo GGUF + parâmetros de inferência
 
----
+***
 
 ## Prompt de Sistema
 
 O assistente de IA usa um prompt de sistema padrão otimizado para programação:
 
-- Responde no mesmo idioma que o usuário escreve.
-- Usa sempre blocos de código com a linguagem correta.
-- Utiliza o contexto automático fornecido sem pedir informações repetidas.
-- Usa as ferramentas proativamente quando o contexto é insuficiente.
+*   Responde no mesmo idioma que o usuário escreve.
+*   Usa sempre blocos de código com a linguagem correta.
+*   Utiliza o contexto automático fornecido sem pedir informações repetidas.
+*   Usa as ferramentas proativamente quando o contexto é insuficiente.
 
 O prompt de sistema padrão pode ser customizado via configuração avançada (campo `sistema` em `config.json`, lido por todos os 6 provedores em `src/ia/providers.py`).
 
----
+***
 
 ## Disponibilidade
 

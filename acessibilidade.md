@@ -2,7 +2,7 @@
 
 O Codis oferece um sistema de acessibilidade modular e totalmente opcional. Nenhuma funcionalidade afeta a experiência padrão enquanto não for explicitamente ativada.
 
----
+***
 
 ## Como Ativar
 
@@ -13,7 +13,7 @@ python run.py --a11y
 python run.py --accessibility
 ```
 
----
+***
 
 ## Modos Disponíveis
 
@@ -36,7 +36,7 @@ Quatro paletas de cores otimizadas para diferentes tipos de daltonismo:
 
 As paletas substituem as cores semânticas (erro, aviso, sucesso, info) por alternativas perceptivelmente distintas dentro da limitação de cada condição.
 
----
+***
 
 ## Leitor de Tela / TTS
 
@@ -60,7 +60,7 @@ api.annotate_widget(meu_botao,
                     keyshortcut="F5")
 ```
 
----
+***
 
 ## Navegação por Teclado
 
@@ -80,7 +80,7 @@ O gerenciador de navegação é inicializado automaticamente. Plugins podem regi
 api.register_nav_group("meu_painel", [btn1, btn2, entry1])
 ```
 
----
+***
 
 ## Configuração Persistente
 
@@ -93,7 +93,7 @@ As preferências são salvas automaticamente em `~/.config/codis/config.json`:
 }
 ```
 
----
+***
 
 ## Suporte a Voz (experimental)
 
@@ -105,20 +105,20 @@ pip install SpeechRecognition
 
 Quando disponível, o botão **Ativar voz** aparece no painel de acessibilidade. Comandos básicos: "abrir arquivo", "fechar", "desfazer", "salvar".
 
----
+***
 
 ## Contribuindo com Acessibilidade
 
 Se você usa tecnologia assistiva e encontrou problemas de acessibilidade no Codis, abra uma issue com a tag `a11y`. Descreva:
 
-- O modo de acessibilidade utilizado
-- O sistema operacional e motor TTS
-- O comportamento esperado vs. o observado
-- Se possível, um log do painel de Output
+*   O modo de acessibilidade utilizado
+*   O sistema operacional e motor TTS
+*   O comportamento esperado vs. o observado
+*   Se possível, um log do painel de Output
 
 Contribuições de paletas para daltonismo adicional (ex: tritanopia melhorada para temas claros) são muito bem-vindas via Pull Request.
 
----
+***
 
 ## Navegação e Motor
 
@@ -134,7 +134,7 @@ Com `a11y_large_ui_font: true`, força a fonte de interface para no mínimo **13
 
 Com `a11y_reduce_motion: true`, desabilita animações, transições e efeitos visuais (piscar, fade, deslizamentos). Útil para usuários com sensibilidade a movimento ou epilepsia fotossensível.
 
----
+***
 
 ## Configurações
 

@@ -2,9 +2,9 @@
 
 Esta página documenta os recursos de produtividade do editor que vão além do realce de sintaxe básico: edição multi-cursor, dicas inteligentes, ferramentas de foco visual e os dois recursos **exclusivos do Codis** - Code Rhythm e Edit Heatmap, que não existem em nenhum outro editor mainstream.
 
-> Para Syntax Highlighting, Autocomplete, Snippets, Minimap, Code Folding e demais fundamentos, ver [Editor](editor.md).
+> Para Syntax Highlighting, Autocomplete, Snippets, Minimap, Code Folding e demais fundamentos, ver [Editor](editor).
 
----
+***
 
 ## Multi-Cursor (`src/editor/multi_cursor.py`)
 
@@ -18,13 +18,13 @@ Edição simultânea em múltiplos pontos do texto, no estilo VS Code / Sublime 
 | Selecionar **todas** as ocorrências | `Ctrl+Shift+L` |
 | Cancelar todos os cursores extras | `Escape` |
 
-Com o Multi-Cursor **inativo** (estado padrão), `Ctrl+D` duplica a linha atual (veja [Editor](editor.md)); ao ativá-lo, o mesmo atalho passa a selecionar a próxima ocorrência da palavra.
+Com o Multi-Cursor **inativo** (estado padrão), `Ctrl+D` duplica a linha atual (veja [Editor](editor)); ao ativá-lo, o mesmo atalho passa a selecionar a próxima ocorrência da palavra.
 
 Internamente, cada cursor extra mantém sua própria "âncora" (um índice do Tk armazenado como tag). Ao digitar ou apagar texto, a ação é replicada em todos os cursores ativos simultaneamente. Os cursores extras são desenhados como marcas coloridas diretamente no widget `Text`, e um indicador na barra de status (`MultiCursorStatusIndicator`) mostra quantos cursores estão ativos no momento.
 
 Pode ser ligado/desligado via **Ferramentas → Workspace & Editor → Multi-Cursor** ou `Ctrl+Alt+M`.
 
----
+***
 
 ## Smart Selection (`src/editor/smart_selection.py`)
 
@@ -37,20 +37,20 @@ Expansão e contração de seleção semântica, equivalente ao "Expand/Shrink S
 
 A expansão é feita por análise de tokens e delimitadores no texto puro - **não depende de AST**, então funciona em qualquer linguagem, mesmo sem suporte LSP. A contração restaura exatamente a seleção anterior à última expansão (não recalcula do zero).
 
----
+***
 
 ## Focus Block (`src/editor/focus_block.py`)
 
 Escurece (dim) todas as linhas que **não** fazem parte do bloco estrutural atual sob o cursor - função, método, classe ou bloco de alto nível - guiando o olhar para o que está sendo editado agora.
 
-- Detecta automaticamente o bloco via indentação + AST
-- Aplica uma tag de "esmaecimento" nas linhas fora do bloco
-- Atualiza em tempo real conforme o cursor se move
-- Compatível com o syntax highlighting normal - sobrepõe a cor sem quebrar a renderização existente
+*   Detecta automaticamente o bloco via indentação + AST
+*   Aplica uma tag de "esmaecimento" nas linhas fora do bloco
+*   Atualiza em tempo real conforme o cursor se move
+*   Compatível com o syntax highlighting normal - sobrepõe a cor sem quebrar a renderização existente
 
-Ativar/desativar: **Ferramentas → Modo Foco** (não confundir com o [Focus Mode](recursos-exclusivos.md#focus-mode) de tela cheia - Focus Block é um esmaecimento de linhas, não um modo de janela).
+Ativar/desativar: **Ferramentas → Modo Foco** (não confundir com o [Focus Mode](recursos-exclusivos#focus-mode) de tela cheia - Focus Block é um esmaecimento de linhas, não um modo de janela).
 
----
+***
 
 ## Smart Tips (`src/editor/smart_tips.py`)
 
@@ -71,7 +71,7 @@ Dicas contextuais não intrusivas, baseadas em gatilhos automáticos que analisa
 
 Cada dica pode ser dispensada manualmente ou desabilitada globalmente em **Configurações**.
 
----
+***
 
 ## Complexity Lens (`src/editor/complexity_lens.py`)
 
@@ -86,20 +86,20 @@ Badge flutuante no canto superior direito do editor mostrando, em tempo real, a 
 
 A análise é feita via AST, com debounce de 300ms após cada movimento de cursor - nunca bloqueia a interface. Disponível apenas para Python (a análise depende de AST nativa da linguagem).
 
----
+***
 
 ## Sticky Note Gutter (`src/editor/sticky_note_gutter.py`)
 
 Permite anexar notas de texto livre a linhas específicas do código, exibidas como ícones no gutter (barra de números de linha).
 
-- Passar o mouse sobre o ícone mostra a nota em um tooltip rico
-- Clicar no ícone abre um popup de edição multiline
-- `Ctrl+Alt+S` adiciona/edita a nota na linha atual
-- Notas são persistidas por arquivo (chave `sticky_notes` na configuração)
-- Podem ser exportadas como comentários inline (`# NOTE: ...`)
-- Se linhas forem inseridas/removidas, a nota "acompanha" a linha original corretamente
+*   Passar o mouse sobre o ícone mostra a nota em um tooltip rico
+*   Clicar no ícone abre um popup de edição multiline
+*   `Ctrl+Alt+S` adiciona/edita a nota na linha atual
+*   Notas são persistidas por arquivo (chave `sticky_notes` na configuração)
+*   Podem ser exportadas como comentários inline (`# NOTE: ...`)
+*   Se linhas forem inseridas/removidas, a nota "acompanha" a linha original corretamente
 
----
+***
 
 ## Ligatures (`src/editor/ligatures.py`)
 
@@ -114,7 +114,7 @@ Sistema de ligaturas tipográficas para sequências comuns de código (`->`, `!=
 
 Importante: o texto bruto em ASCII é **sempre preservado** - é salvo e copiado normalmente, independentemente do modo visual escolhido. O processamento opera apenas nas linhas visíveis, para impacto mínimo de performance.
 
----
+***
 
 ## Edit Heatmap - recurso exclusivo do Codis (`src/editor/heatmap.py`)
 
@@ -124,15 +124,15 @@ Rastreia quantas vezes cada linha foi editada durante a sessão atual e exibe um
 
 ### Para que serve
 
-- Identificar linhas problemáticas que exigem refatoração constante
-- Localizar *hot spots* de complexidade onde bugs tendem a se concentrar
-- Revelar padrões de edição que indicam dívida técnica acumulada
+*   Identificar linhas problemáticas que exigem refatoração constante
+*   Localizar *hot spots* de complexidade onde bugs tendem a se concentrar
+*   Revelar padrões de edição que indicam dívida técnica acumulada
 
 ### Como funciona
 
 O `EditHeatmap` escuta o `EventBus` (eventos `editor.change` com payload de linha) e acumula contagens por linha durante a sessão. O gutter consulta `get_line_color()` para colorir cada linha proporcionalmente à intensidade de edição.
 
----
+***
 
 ## Code Rhythm - recurso exclusivo do Codis (`src/editor/rhythm.py`)
 
@@ -140,10 +140,10 @@ O `EditHeatmap` escuta o `EventBus` (eventos `editor.change` com payload de linh
 
 Analisa o ritmo de digitação do desenvolvedor em tempo real e expõe estatísticas de produtividade:
 
-- **WPM** (palavras por minuto) de código
-- **Detector de "flow state"**: identifica quando a digitação está regular e sem longas pausas, sinalizando estado de fluxo
-- Mapa de padrões de pausa - onde o desenvolvedor hesita mais
-- Detecção de sequências de edições repetitivas (sinal de refatoração em loop)
-- Estimativa de tempo restante para terminar o arquivo, baseada no ritmo atual
+*   **WPM** (palavras por minuto) de código
+*   **Detector de "flow state"**: identifica quando a digitação está regular e sem longas pausas, sinalizando estado de fluxo
+*   Mapa de padrões de pausa - onde o desenvolvedor hesita mais
+*   Detecção de sequências de edições repetitivas (sinal de refatoração em loop)
+*   Estimativa de tempo restante para terminar o arquivo, baseada no ritmo atual
 
-O `CodeRhythm` recebe eventos de tecla via `record_keystroke()` e expõe as métricas calculadas via `metrics()`, integradas à [barra de status](interface.md) e ao `EventBus` interno.
+O `CodeRhythm` recebe eventos de tecla via `record_keystroke()` e expõe as métricas calculadas via `metrics()`, integradas à [barra de status](interface) e ao `EventBus` interno.

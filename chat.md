@@ -12,9 +12,9 @@ Cliente de chat multi-protocolo embutido no Codis. A arquitetura é dividida em 
 
 Acesso: `Ctrl+Alt+L`, **Ferramentas → Remoto & Colaboração → Chat ao Vivo…** ou o ícone 💬 da barra de atividades.
 
-> Não confundir com [Colaboração em Tempo Real](colaboracao.md) (edição compartilhada). O Chat é um cliente de mensageria genérico para conversar com a equipe **enquanto** você programa.
+> Não confundir com [Colaboração em Tempo Real](colaboracao) (edição compartilhada). O Chat é um cliente de mensageria genérico para conversar com a equipe **enquanto** você programa.
 
----
+***
 
 ## Protocolos
 
@@ -31,31 +31,35 @@ Acesso: `Ctrl+Alt+L`, **Ferramentas → Remoto & Colaboração → Chat ao Vivo�
 | **WebSocket / Codis** | `ws`, `wss` e servidor colaborativo do Codis (join com senha, lista de peers, entrada/saída) | Senha errada é erro definitivo (não fica tentando) |
 
 ### Garantias comuns
-- **Reconexão automática** com backoff exponencial (1 s → 60 s) e re-entrada nos canais; erros definitivos (senha/token inválido) **não** são repetidos.
-- Todo envio sai por **fila em thread própria**: a interface nunca trava em rede lenta; falhas aparecem no canal.
-- Texto enviado é saneado contra **injeção de comandos** (CR/LF/NUL) nos protocolos orientados a linha.
 
----
+*   **Reconexão automática** com backoff exponencial (1 s → 60 s) e re-entrada nos canais; erros definitivos (senha/token inválido) **não** são repetidos.
+*   Todo envio sai por **fila em thread própria**: a interface nunca trava em rede lenta; falhas aparecem no canal.
+*   Texto enviado é saneado contra **injeção de comandos** (CR/LF/NUL) nos protocolos orientados a linha.
+
+***
 
 ## Interface
 
-- **Barra lateral** com selo/cor do protocolo, status (online / conectando / reconectando / offline) e *badges* de não lidas (vermelho = menção ou DM). Recolher servidor pela seta.
-- **Mensagens** com recuo suspenso, agrupamento por autor, separador de dia, linha *"novas mensagens"* após o histórico, destaque de menções, `` `código` ``, blocos ```` ``` ````, `**negrito**`, links clicáveis (só `http/https`), cores de nick com contraste garantido no tema claro/escuro.
-- **Rolagem preservada**: se você está lendo o histórico, mensagens novas não puxam a tela; aparece o botão **↓ N novas**.
-- **Composer** multilinha (Enter envia, Shift+Enter quebra linha), ↑/↓ histórico, **Tab** completa nicks e comandos, confirmação ao colar mais de 5 linhas.
-- **Busca** no canal (`Ctrl+F`, Enter/Shift+Enter navegam), **alternador rápido** (`Ctrl+K`), `Alt+↑/↓` troca de conversa.
-- **Membros** (alternável): ops primeiro; duplo clique menciona; menu com DM/Whois (IRC), ignorar, copiar.
-- **Diálogo de conexão** adaptativo, validação inline, botão **Testar conexão** (alcance/TLS e credencial quando o protocolo permite).
+*   **Barra lateral** com selo/cor do protocolo, status (online / conectando / reconectando / offline) e *badges* de não lidas (vermelho = menção ou DM). Recolher servidor pela seta.
+*   **Mensagens** com recuo suspenso, agrupamento por autor, separador de dia, linha *"novas mensagens"* após o histórico, destaque de menções, `` `código` ``, blocos ` ``` `, `**negrito**`, links clicáveis (só `http/https`), cores de nick com contraste garantido no tema claro/escuro.
+*   **Rolagem preservada**: se você está lendo o histórico, mensagens novas não puxam a tela; aparece o botão **↓ N novas**.
+*   **Composer** multilinha (Enter envia, Shift+Enter quebra linha), ↑/↓ histórico, **Tab** completa nicks e comandos, confirmação ao colar mais de 5 linhas.
+*   **Busca** no canal (`Ctrl+F`, Enter/Shift+Enter navegam), **alternador rápido** (`Ctrl+K`), `Alt+↑/↓` troca de conversa.
+*   **Membros** (alternável): ops primeiro; duplo clique menciona; menu com DM/Whois (IRC), ignorar, copiar.
+*   **Diálogo de conexão** adaptativo, validação inline, botão **Testar conexão** (alcance/TLS e credencial quando o protocolo permite).
 
 ### Comandos
+
 `/help` lista tudo. Genéricos: `/join`, `/part`, `/close`, `/query nick [msg]`, `/me`, `/clear`, `/clearhistory`, `/ignore`, `/unignore`, `/reconnect`, `/disconnect`, `//texto` (envia `/texto`). IRC: `/msg /nick /topic /whois /who /names /list /mode /kick /op /deop /voice /ban /ns /cs /identify /away /invite /notice /ctcp /raw`. XMPP: `/topic /nick`. Matrix: `/topic`.
 
----
+***
 
 ## Perfis e privacidade
-- `~/.config/codis/chat_profiles.json` (0600). Senhas/tokens ficam em **base64 (ofuscação, não é criptografia)** - não reutilize senhas importantes.
-- **Histórico** em `.../chat_history/<perfil>/<canal>.jsonl` (0600, ~1 MB por canal), ligado por padrão; desative por perfil ("Salvar histórico") ou apague com `/clearhistory`.
-- Opções por perfil: reconectar automaticamente, conectar ao abrir, verificar certificado TLS.
+
+*   `~/.config/codis/chat_profiles.json` (0600). Senhas/tokens ficam em **base64 (ofuscação, não é criptografia)** - não reutilize senhas importantes.
+*   **Histórico** em `.../chat_history/<perfil>/<canal>.jsonl` (0600, ~1 MB por canal), ligado por padrão; desative por perfil ("Salvar histórico") ou apague com `/clearhistory`.
+*   Opções por perfil: reconectar automaticamente, conectar ao abrir, verificar certificado TLS.
 
 ## Testes
+
 `tests/test_chat_*.py` sobem **servidores falsos em sockets reais** (IRC, MQTT, XMPP, HTTP, WebSocket) e o servidor colaborativo real do Codis; `tests_gui/test_chat_panel.py` exercita a interface completa sob Xvfb.

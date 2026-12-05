@@ -12,7 +12,7 @@ O esquema segue três famílias, para que a combinação seja previsível:
 
 Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos menus, nos tooltips da Activity Bar e na janela **Ajuda → Referência de Atalhos**.
 
----
+***
 
 ## Geral
 
@@ -24,7 +24,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `F11` | Tela cheia |
 | `Ctrl+Alt+Z` | Modo Zen (sem distrações) |
 
----
+***
 
 ## Arquivo
 
@@ -37,7 +37,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `Ctrl+W` | Fechar aba ativa |
 | `Alt+F4` | Sair |
 
----
+***
 
 ## Edição
 
@@ -60,7 +60,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `Ctrl+Shift+V` | Histórico de colagem |
 | `Insert` | Alternar modo sobrescrita |
 
----
+***
 
 ## Busca e Navegação
 
@@ -76,7 +76,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `F8` / `Shift+F8` | Próximo / anterior problema (lint) |
 | `F7` / `Shift+F7` | Próximo / anterior hunk de diff |
 
----
+***
 
 ## Abas
 
@@ -89,7 +89,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `Ctrl+Shift+T` | Reabrir a última aba fechada |
 | `Ctrl+\` | Alternar foco entre os dois painéis do editor dividido |
 
----
+***
 
 ## Painéis
 
@@ -97,7 +97,7 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 |--------|--------|
 | `Ctrl+Shift+E` | Explorer |
 | `Ctrl+Shift+F` | Pesquisa em arquivos |
-| `Ctrl+Shift+G` | [Git](git.md) |
+| `Ctrl+Shift+G` | [Git](git) |
 | `Ctrl+Shift+D` | Executar e depurar |
 | `Ctrl+Shift+X` | Extensões |
 | `Ctrl+Shift+A` | Assistente de IA |
@@ -108,20 +108,20 @@ Cada combinação executa uma única ação, e os mesmos atalhos aparecem nos me
 | `Ctrl+Shift+R` | Regex Playground |
 | `Ctrl+Shift+C` | Color Picker |
 | `Ctrl+Shift+Q` | SQL Studio (painel inferior) |
-| `Ctrl+Shift+H` | [SSH Remoto](remote-ssh.md) |
-| `Ctrl+Shift+U` | [Acessibilidade](acessibilidade.md) |
-| `Ctrl+Shift+W` | Workspace Switcher ([Workspace](workspace-projeto.md)) |
+| `Ctrl+Shift+H` | [SSH Remoto](remote-ssh) |
+| `Ctrl+Shift+U` | [Acessibilidade](acessibilidade) |
+| `Ctrl+Shift+W` | Workspace Switcher ([Workspace](workspace-projeto)) |
 | `` Ctrl+` `` | Abrir/focar Terminal |
 
 Pressionar o atalho de um painel já aberto recolhe a barra lateral.
 
----
+***
 
 ## Ferramentas e Janelas
 
 | Atalho | Ação |
 |--------|------|
-| `Ctrl+Alt+L` | [Chat ao Vivo](chat.md) |
+| `Ctrl+Alt+L` | [Chat ao Vivo](chat) |
 | `Ctrl+Alt+T` | Gerenciador de Tarefas |
 | `Ctrl+Alt+W` | Time Tracker |
 | `Ctrl+Alt+D` | Diff de textos |
@@ -131,14 +131,14 @@ Pressionar o atalho de um painel já aberto recolhe a barra lateral.
 | `Ctrl+Alt+K` | Relógio |
 | `Ctrl+Alt+R` | Macro Toolbar |
 | `Ctrl+Alt+X` | Gerenciador de Processos |
-| `Ctrl+Alt+Y` | [Preview Web](embed-e-preview.md#2-preview-web-navegador-real-embutido) |
+| `Ctrl+Alt+Y` | [Preview Web](embed-e-preview#2-preview-web-navegador-real-embutido) |
 | `Ctrl+Alt+P` | Painel Pomodoro |
 | `Ctrl+Alt+V` | Modo Vim |
 | `Ctrl+Alt+N` | K-UI |
 
-O painel de [Colaboração](colaboracao.md) e o Zen Player são abertos pelo menu **Ferramentas**.
+O painel de [Colaboração](colaboracao) e o Zen Player são abertos pelo menu **Ferramentas**.
 
----
+***
 
 ## Multi-Cursor
 
@@ -150,17 +150,17 @@ O painel de [Colaboração](colaboracao.md) e o Zen Player são abertos pelo men
 | `Ctrl+Shift+L` | Selecionar todas as ocorrências |
 | `Alt+Clique` | Adicionar cursor no ponto clicado |
 
-Os atalhos de seleção só atuam com o Multi-Cursor ativo; detalhes em [Inteligência do Editor](inteligencia-editor.md#multi-cursor).
+Os atalhos de seleção só atuam com o Multi-Cursor ativo; detalhes em [Inteligência do Editor](inteligencia-editor#multi-cursor).
 
----
+***
 
 ## Notas de linha
 
 | Atalho | Ação |
 |--------|------|
-| `Ctrl+Alt+S` | Adicionar/editar nota na linha do cursor ([Sticky Note Gutter](inteligencia-editor.md#sticky-note-gutter)) |
+| `Ctrl+Alt+S` | Adicionar/editar nota na linha do cursor ([Sticky Note Gutter](inteligencia-editor#sticky-note-gutter)) |
 
----
+***
 
 ## Zoom
 
@@ -175,7 +175,7 @@ Os atalhos de seleção só atuam com o Multi-Cursor ativo; detalhes em [Intelig
 
 O zoom `Ctrl` afeta só o texto do editor; os atalhos `Ctrl+Alt` ajustam a **escala da interface** inteira (a mesma opção `ui_scale` das Configurações).
 
----
+***
 
 ## Execução
 
@@ -184,7 +184,7 @@ O zoom `Ctrl` afeta só o texto do editor; os atalhos `Ctrl+Alt` ajustam a **esc
 | `F5` | Executar arquivo atual |
 | `Shift+Alt+F` | Formatar documento |
 
----
+***
 
 ## LSP
 
@@ -196,7 +196,7 @@ O zoom `Ctrl` afeta só o texto do editor; os atalhos `Ctrl+Alt` ajustam a **esc
 | `F6` | Renomear símbolo |
 | `Ctrl+.` | Ações de código (quick fixes) |
 
----
+***
 
 ## Bookmarks
 
@@ -206,7 +206,7 @@ O zoom `Ctrl` afeta só o texto do editor; os atalhos `Ctrl+Alt` ajustam a **esc
 | `F2` / `Shift+F2` | Próximo / anterior bookmark |
 | `Ctrl+Shift+B` | Abrir o painel de Bookmarks |
 
----
+***
 
 ## Atalhos Específicos do Vim Mode
 
@@ -243,7 +243,7 @@ Ao entrar no Vim Mode (`Ctrl+Alt+V`), uma janela CLI separada é aberta. Os segu
 | `:q!` | Sair sem salvar |
 | `:wq` | Salvar e sair |
 
----
+***
 
 ## K-UI Spotlight (K-UI)
 
@@ -251,12 +251,12 @@ Quando o K-UI está ativo, `Ctrl+Space` abre o **Spotlight** - uma paleta de com
 
 `Ctrl+E` alterna o explorador de arquivos holográfico.
 
----
+***
 
 ## Observação sobre Atalhos de Clipboard
 
 Os atalhos `Ctrl+C`, `Ctrl+X` e `Ctrl+V` funcionam de forma inteligente:
 
-- Se o foco estiver em um campo de texto (`Entry`): operam sobre esse campo.
-- Se o foco estiver no editor (`Text`): delegam ao handler interno do editor (que também registra o histórico de colagem).
-- Em qualquer outro caso: operam sobre o editor ativo.
+*   Se o foco estiver em um campo de texto (`Entry`): operam sobre esse campo.
+*   Se o foco estiver no editor (`Text`): delegam ao handler interno do editor (que também registra o histórico de colagem).
+*   Em qualquer outro caso: operam sobre o editor ativo.

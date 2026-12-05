@@ -2,16 +2,16 @@
 
 O Codis possui um sistema de diagnósticos em dois níveis: **Lint Nativo** (executado internamente) e **LSP** (servidor de linguagem externo). Ambos convergem para o mesmo sistema de exibição.
 
----
+***
 
 ## Como Funciona
 
-1. Ao abrir ou modificar um arquivo, o `LintManager` agenda a execução do lint com um debounce de `lint_delay` ms (padrão: 750 ms).
-2. Os linters são executados em **threads daemon** separadas - nunca bloqueiam a UI.
-3. Os resultados são convertidos em objetos `Diag` e entregues ao `EditorPane` ativo, ao `ProblemsPanel` (painel inferior e sidebar) e à barra de status.
-4. O minimapa exibe marcadores coloridos nas linhas com diagnósticos.
+1.  Ao abrir ou modificar um arquivo, o `LintManager` agenda a execução do lint com um debounce de `lint_delay` ms (padrão: 750 ms).
+2.  Os linters são executados em **threads daemon** separadas - nunca bloqueiam a UI.
+3.  Os resultados são convertidos em objetos `Diag` e entregues ao `EditorPane` ativo, ao `ProblemsPanel` (painel inferior e sidebar) e à barra de status.
+4.  O minimapa exibe marcadores coloridos nas linhas com diagnósticos.
 
----
+***
 
 ## Linters por Linguagem
 
@@ -68,26 +68,28 @@ O lint de CSS é feito via **stylelint** (executado como subprocesso, no mesmo p
 
 Sem o `stylelint` instalado e acessível em uma dessas duas formas, nenhum diagnóstico de CSS/SCSS é gerado (a função retorna lista vazia silenciosamente, sem erro visível).
 
----
+***
 
 ## Painel de Problemas
 
 O painel de Problemas (`Ctrl+Shift+M`) exibe todos os diagnósticos dos arquivos abertos.
 
 Cada entrada mostra:
-- **Ícone de severidade:** ✖ (erro) | (aviso) | ℹ (info) | (hint)
-- **Mensagem** do diagnóstico
-- **Regra** aplicada (ex: `E501`, `no-unused-vars`)
-- **Fonte** (ex: `pylint`, `eslint`, `LSP`)
-- **Localização:** arquivo + linha + coluna
+
+*   **Ícone de severidade:** ✖ (erro) | (aviso) | ℹ (info) | (hint)
+*   **Mensagem** do diagnóstico
+*   **Regra** aplicada (ex: `E501`, `no-unused-vars`)
+*   **Fonte** (ex: `pylint`, `eslint`, `LSP`)
+*   **Localização:** arquivo + linha + coluna
 
 Clicar em um diagnóstico abre o arquivo e posiciona o cursor na linha correspondente.
 
 O painel de Problemas existe em dois lugares:
-1. **Painel inferior** (sempre visível quando aberto)
-2. **Sidebar** - uma instância espelhada
 
----
+1.  **Painel inferior** (sempre visível quando aberto)
+2.  **Sidebar** - uma instância espelhada
+
+***
 
 ## Navegação por Diagnósticos
 
@@ -98,7 +100,7 @@ O painel de Problemas existe em dois lugares:
 
 A navegação é circular - ao chegar ao último diagnóstico, volta ao primeiro.
 
----
+***
 
 ## Diagnósticos no Editor
 
@@ -111,7 +113,7 @@ Os diagnósticos são exibidos diretamente no editor com sublinhados coloridos:
 | Info (3) | azul | pontilhado |
 | Hint (4) | cinza | pontilhado |
 
----
+***
 
 ## Estrutura do Objeto `Diag`
 
@@ -129,13 +131,13 @@ class Diag:
     related:  list = field(default_factory=list)  # Locais relacionados (opcional)
 ```
 
----
+***
 
 ## Correção Automática
 
 `Executar → Corrigir Tudo` (ou via Paleta de Comandos → "Fix All") aplica todas as correções automáticas disponíveis no arquivo ativo. Apenas diagnósticos com objeto `fix` são corrigidos.
 
----
+***
 
 ## LSP como Fonte de Diagnósticos
 
@@ -143,27 +145,28 @@ Servidores de linguagem (LSP) também enviam diagnósticos via `textDocument/pub
 
 Diagnósticos LSP e de lint nativo são exibidos juntos no painel de Problemas, diferenciados pelo campo `source`.
 
-Ver [Recursos Avançados → LSP](recursos-avancados.md#lsp---language-server-protocol) para configuração dos servidores.
+Ver [Recursos Avançados → LSP](recursos-avancados#lsp---language-server-protocol) para configuração dos servidores.
 
----
+***
 
 ## Barra de Atividades - Badge de Problemas
 
 O ícone na Activity Bar que controla o painel de Problemas exibe um badge numérico com a contagem total de erros + avisos no workspace atual.
 
----
+***
 
 ## Saída do Lint no Output Panel
 
 Os resultados do lint são também enviados ao **Painel de Saída** (Output) nos canais:
-- `Python` - diagnósticos de linters Python
-- `ESLint` - diagnósticos do ESLint
-- `LSP` - mensagens do servidor de linguagem
-- `Codis` - logs internos
 
-Ver [Painel de Saída](output.md) para mais detalhes.
+*   `Python` - diagnósticos de linters Python
+*   `ESLint` - diagnósticos do ESLint
+*   `LSP` - mensagens do servidor de linguagem
+*   `Codis` - logs internos
 
----
+Ver [Painel de Saída](output) para mais detalhes.
+
+***
 
 ## Configurações de Lint
 

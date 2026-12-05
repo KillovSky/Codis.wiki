@@ -2,7 +2,7 @@
 
 O Codis possui um sistema de temas completo com suporte a modos claro e escuro, além de suporte a temas criados por plugins.
 
----
+***
 
 ## Temas Built-in
 
@@ -36,37 +36,37 @@ Além desses, o modo **K-UI** aplica uma camada visual holográfica adicional so
 
 O tema padrão é `fluent_dark`.
 
----
+***
 
 ## Como Trocar de Tema
 
 Existem quatro formas de trocar de tema:
 
-1. **Menu:** `Exibir → Tema` - lista todos os temas disponíveis.
-2. **Activity Bar:** clique no ícone 🎨 na parte inferior da Activity Bar - avança para o próximo tema.
-3. **Configurações:** `Ctrl+,` → campo `theme`.
-4. **Paleta de Comandos:** `Ctrl+Shift+P` → "Toggle Theme".
+1.  **Menu:** `Exibir → Tema` - lista todos os temas disponíveis.
+2.  **Activity Bar:** clique no ícone 🎨 na parte inferior da Activity Bar - avança para o próximo tema.
+3.  **Configurações:** `Ctrl+,` → campo `theme`.
+4.  **Paleta de Comandos:** `Ctrl+Shift+P` → "Toggle Theme".
 
 ### Modos de Aplicação
 
 Ao trocar de tema, um diálogo pergunta qual modo aplicar:
 
-- **Modo Rápido** - repinta todos os widgets sem reconstruir a UI. Mais rápido, mas alguns elementos podem ficar com cores ligeiramente inconsistentes.
-- **Modo Completo** - destrói e reconstrói toda a interface preservando o estado (workspace e arquivos abertos). Garante consistência total de cores.
+*   **Modo Rápido** - repinta todos os widgets sem reconstruir a UI. Mais rápido, mas alguns elementos podem ficar com cores ligeiramente inconsistentes.
+*   **Modo Completo** - destrói e reconstrói toda a interface preservando o estado (workspace e arquivos abertos). Garante consistência total de cores.
 
----
+***
 
 ## Pré-visualização antes de aplicar
 
 O **Seletor de Temas** (`Exibir → Tema → Abrir Seletor de Temas...`) abre um painel dedicado de pré-visualização (`src/ui/theme_preview_panel.py`) antes de aplicar qualquer tema definitivamente:
 
-- Grade de cartões com todos os temas disponíveis, mostrando nome e um ícone indicando se é dark ou light
-- **Preview ao vivo**: cada cartão mostra uma miniatura realista de como ficariam o editor, a sidebar, a tab bar e a barra de status com aquele tema - sem precisar aplicá-lo antes para ver
-- Filtro por nome e por polaridade (mostrar apenas dark, apenas light, ou todos)
-- Navegação totalmente por teclado: setas para mover entre cartões, `Enter` para confirmar, `Escape` para cancelar
-- Ao confirmar, ainda é perguntado se a aplicação deve ser **Completa** ou **Rápida** (ver seção anterior)
+*   Grade de cartões com todos os temas disponíveis, mostrando nome e um ícone indicando se é dark ou light
+*   **Preview ao vivo**: cada cartão mostra uma miniatura realista de como ficariam o editor, a sidebar, a tab bar e a barra de status com aquele tema - sem precisar aplicá-lo antes para ver
+*   Filtro por nome e por polaridade (mostrar apenas dark, apenas light, ou todos)
+*   Navegação totalmente por teclado: setas para mover entre cartões, `Enter` para confirmar, `Escape` para cancelar
+*   Ao confirmar, ainda é perguntado se a aplicação deve ser **Completa** ou **Rápida** (ver seção anterior)
 
----
+***
 
 ## Estrutura de um Tema
 
@@ -161,7 +161,7 @@ O texto principal do editor usa `fg`.
 | `t_operator` | Operadores |
 | `t_decorator` | Decoradores / anotações |
 
----
+***
 
 ## Criando um Tema Customizado
 
@@ -223,22 +223,22 @@ def activate(api: PluginAPI) -> None:
 
 Esse diretório é criado automaticamente na inicialização do Codis (junto com `plugins/`, `snippets/` etc.), mas **não é escaneado nem carregado automaticamente** nesta versão - não há nenhum loader de tema que leia arquivos `.py` soltos dessa pasta. O **Método 1 acima (via plugin)** é a única forma funcional e suportada de registrar temas customizados.
 
----
+***
 
 ## Compatibilidade HiDPI (Windows)
 
 No Windows, o Codis aplica automaticamente:
 
-- `SetProcessDpiAwareness(1)` via `ctypes.windll.shcore`
-- `tk scaling 1.5`
-- Coloração da barra de título nativa (`DwmSetWindowAttribute`) para combinar com o tema ativo (Windows 11)
+*   `SetProcessDpiAwareness(1)` via `ctypes.windll.shcore`
+*   `tk scaling 1.5`
+*   Coloração da barra de título nativa (`DwmSetWindowAttribute`) para combinar com o tema ativo (Windows 11)
 
 Nenhuma configuração manual é necessária.
 
----
+***
 
 ## Tema K-UI
 
 O tema `kui` é especial - ele é registrado dinamicamente ao ativar o **K-UI**. Não é um tema no sentido tradicional: a K-UI renderiza sua própria paleta de cores independente (`_pal()`), com void escuro (`#020209` escuro / `#0d0d2b` claro), texto luminoso e efeitos visuais que ignoram propositalmente as cores do `bg` para criar a estética cósmica.
 
-Ver [K-UI](kui.md) para detalhes.
+Ver [K-UI](kui) para detalhes.

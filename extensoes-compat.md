@@ -2,7 +2,7 @@
 
 O Codis importa o que extensões de outros editores *declaram*: temas de cores, snippets, linguagens e gramáticas. Cada editor tem seu formato, e todos são traduzidos para o mesmo modelo interno (`Extension`), então um tema do Sublime, do JetBrains ou do Emacs aparece no seletor de temas como qualquer outro.
 
-> **Por padrão, o código das extensões não é executado.** A importação só lê dados. Extensões do VS Code (JavaScript) e plugins do Sublime Text (Python) podem ter o código executado em um runtime externo, mas só depois de duas confirmações expressas: veja [Executar o código de extensões](#executar-o-código-de-extensões-opcional). O código dos demais formatos (Java, Elisp, WASM, Lua, Vimscript) nunca roda e aparece na lista **Não suportado**. Plugins do Codis, que são Python, continuam sendo o caminho para comportamento novo: veja [Plugins](plugins.md).
+> **Por padrão, o código das extensões não é executado.** A importação só lê dados. Extensões do VS Code (JavaScript) e plugins do Sublime Text (Python) podem ter o código executado em um runtime externo, mas só depois de duas confirmações expressas: veja [Executar o código de extensões](#executar-o-código-de-extensões-opcional). O código dos demais formatos (Java, Elisp, WASM, Lua, Vimscript) nunca roda e aparece na lista **Não suportado**. Plugins do Codis, que são Python, continuam sendo o caminho para comportamento novo: veja [Plugins](plugins).
 
 ## O que funciona
 
@@ -35,9 +35,9 @@ Pacotes de snippets como o `friendly-snippets` do Neovim funcionam, porque usam 
 
 Menu **Plugins → Extensões de outros editores...**
 
-- **Instalar de arquivo...**: pacotes (`.vsix`, `.zip`, `.jar`, `.sublime-package`, `.tar`) ou arquivos avulsos de tema, esquema de cores e snippets (`.tmTheme`, `.sublime-color-scheme`, `.icls`, `.theme.json`, `.el`, `.css`, `.vim`, `.lua` e outros).
-- **Instalar de pasta...**: a pasta de uma extensão de qualquer um dos formatos acima. O Codis reconhece o formato pelo conteúdo.
-- **Buscar na internet...**: pesquisa em vários catálogos de uma vez (veja a seção abaixo) e instala com duplo clique. A rede só é usada quando você pede, e o download é limitado em tamanho e restrito a esse domínio.
+*   **Instalar de arquivo...**: pacotes (`.vsix`, `.zip`, `.jar`, `.sublime-package`, `.tar`) ou arquivos avulsos de tema, esquema de cores e snippets (`.tmTheme`, `.sublime-color-scheme`, `.icls`, `.theme.json`, `.el`, `.css`, `.vim`, `.lua` e outros).
+*   **Instalar de pasta...**: a pasta de uma extensão de qualquer um dos formatos acima. O Codis reconhece o formato pelo conteúdo.
+*   **Buscar na internet...**: pesquisa em vários catálogos de uma vez (veja a seção abaixo) e instala com duplo clique. A rede só é usada quando você pede, e o download é limitado em tamanho e restrito a esse domínio.
 
 Ativar, desativar e remover são feitos no mesmo diálogo. Desativar desfaz tudo o que a extensão registrou, sem reiniciar. Os temas importados aparecem em **Exibir → Temas** e no seletor de temas; para trocar de tema, use o seletor (botão **Abrir seletor de temas** no diálogo).
 
@@ -51,32 +51,32 @@ Temas cujas cores só existem depois de executar código (funções do Vim scrip
 
 ## Como cada formato é lido
 
-- **Sublime:** `var(nome)`, `color(... alpha(0.5))` e `l(+10%)` são resolvidos. `.sublime-syntax` passa por um leitor de YAML próprio, e regras com `push` e `pop` viram trechos delimitados. Sintaxes que estendem outras só valem pelas regras próprias.
-- **JetBrains:** o `.theme.json` pega as cores de interface e, se aponta um `editorScheme`, as de realce vêm do `.icls`. Variáveis de live template (`$VAR$`) viram campos numerados, e `$END$` vira o cursor final. O código Java/Kotlin do plugin não roda.
-- **Emacs:** o Elisp é *lido*, não avaliado. Variáveis literais de `let`, `defvar` e `setq` são resolvidas, e as condições de exibição (`(background dark)`, `(class color)`) escolhem a variante certa. Temas montados por macros ou por funções de cor (como os do `doom-themes`) não têm cor literal e são recusados com o motivo. Snippets do yasnippet com expressões Elisp perdem a expressão (ou são ignorados, quando dependem dela).
-- **Pulsar/Atom:** CSON e LESS são lidos por analisadores mínimos. Variáveis `@syntax-*` com `hsl()`, `rgb()`, `lighten()` e `darken()` funcionam; mixins e operações do LESS não.
-- **Notepad++:** as cores são `RRGGBB`. O Codis usa o léxico `python` do tema (ou `cpp`, `javascript`, `java`) para os papéis de sintaxe, e as linguagens definidas pelo usuário viram palavras-chave com os comentários da própria definição.
-- **Geany:** nomes de estilo apontam para outros estilos (`comment_line=comment`) e para cores nomeadas; ambos são resolvidos.
-- **Kate e GtkSourceView:** as sintaxes só entram como listas de palavras e comentários, não como máquinas de estado. O Kate declara entidades simples no `DOCTYPE`; o Codis as expande ele mesmo, com limite, e recusa entidades que referenciam outras.
-- **Brackets:** `LanguageManager.defineLanguage` é extraído como texto; o JavaScript da extensão nunca roda.
-- **Thonny:** o tema é lido da árvore sintática do plugin (`ast`), sem importar o arquivo.
+*   **Sublime:** `var(nome)`, `color(... alpha(0.5))` e `l(+10%)` são resolvidos. `.sublime-syntax` passa por um leitor de YAML próprio, e regras com `push` e `pop` viram trechos delimitados. Sintaxes que estendem outras só valem pelas regras próprias.
+*   **JetBrains:** o `.theme.json` pega as cores de interface e, se aponta um `editorScheme`, as de realce vêm do `.icls`. Variáveis de live template (`$VAR$`) viram campos numerados, e `$END$` vira o cursor final. O código Java/Kotlin do plugin não roda.
+*   **Emacs:** o Elisp é *lido*, não avaliado. Variáveis literais de `let`, `defvar` e `setq` são resolvidas, e as condições de exibição (`(background dark)`, `(class color)`) escolhem a variante certa. Temas montados por macros ou por funções de cor (como os do `doom-themes`) não têm cor literal e são recusados com o motivo. Snippets do yasnippet com expressões Elisp perdem a expressão (ou são ignorados, quando dependem dela).
+*   **Pulsar/Atom:** CSON e LESS são lidos por analisadores mínimos. Variáveis `@syntax-*` com `hsl()`, `rgb()`, `lighten()` e `darken()` funcionam; mixins e operações do LESS não.
+*   **Notepad++:** as cores são `RRGGBB`. O Codis usa o léxico `python` do tema (ou `cpp`, `javascript`, `java`) para os papéis de sintaxe, e as linguagens definidas pelo usuário viram palavras-chave com os comentários da própria definição.
+*   **Geany:** nomes de estilo apontam para outros estilos (`comment_line=comment`) e para cores nomeadas; ambos são resolvidos.
+*   **Kate e GtkSourceView:** as sintaxes só entram como listas de palavras e comentários, não como máquinas de estado. O Kate declara entidades simples no `DOCTYPE`; o Codis as expande ele mesmo, com limite, e recusa entidades que referenciam outras.
+*   **Brackets:** `LanguageManager.defineLanguage` é extraído como texto; o JavaScript da extensão nunca roda.
+*   **Thonny:** o tema é lido da árvore sintática do plugin (`ast`), sem importar o arquivo.
 
 ## O que o Codis faz com cada coisa
 
-- **Temas:** as cores de interface e de sintaxe são mapeadas para o `Theme` do Codis. Escopos TextMate mais específicos vencem (`keyword.control` sobre `keyword`). Cores com transparência são misturadas sobre o fundo, porque o Tk não tem alfa. Slots que o tema de origem não define são derivados do fundo e do texto, para não herdar cores de outro tema.
-- **Snippets:** entram no mesmo motor dos snippets do Codis, para a linguagem declarada. Um `prefix` em lista vira um snippet por prefixo.
-- **Linguagens:** só são registradas as que **não existem** no Codis; o realce nativo de Python, JavaScript e das demais é mantido. Extensões de arquivo já mapeadas não são redirecionadas.
-- **Gramáticas:** a gramática TextMate vira uma lista de padrões de realce. Regras `match` viram tokens; regras `begin`/`end` viram um token que cobre do início ao fim (com tamanho máximo). A conversão é de melhor esforço e o resultado é mais simples que no VS Code, que mantém estado entre linhas.
+*   **Temas:** as cores de interface e de sintaxe são mapeadas para o `Theme` do Codis. Escopos TextMate mais específicos vencem (`keyword.control` sobre `keyword`). Cores com transparência são misturadas sobre o fundo, porque o Tk não tem alfa. Slots que o tema de origem não define são derivados do fundo e do texto, para não herdar cores de outro tema.
+*   **Snippets:** entram no mesmo motor dos snippets do Codis, para a linguagem declarada. Um `prefix` em lista vira um snippet por prefixo.
+*   **Linguagens:** só são registradas as que **não existem** no Codis; o realce nativo de Python, JavaScript e das demais é mantido. Extensões de arquivo já mapeadas não são redirecionadas.
+*   **Gramáticas:** a gramática TextMate vira uma lista de padrões de realce. Regras `match` viram tokens; regras `begin`/`end` viram um token que cobre do início ao fim (com tamanho máximo). A conversão é de melhor esforço e o resultado é mais simples que no VS Code, que mantém estado entre linhas.
 
 ## Limites
 
-- Sem execução de código: extensões que só têm código são recusadas na instalação, com o motivo.
-- Formatos novos entram registrando um leitor em `src/extcompat/formats/`; o instalador, o diálogo e a busca não precisam mudar.
-- Realce simplificado: gramáticas que dependem de `end` com referência ao `begin`, de recursos de regex que o Python não tem, ou de padrões com risco de backtracking explosivo, têm essas regras descartadas.
-- Temas de ícones, language servers embutidos, atalhos, menus e configurações do VS Code são ignorados e listados.
-- Esquemas Neovim em Lua só são lidos quando as cores estão escritas por extenso (`nvim_set_hl(0, "Normal", { fg = "#..." })`); paletas montadas por variáveis não são avaliadas.
-- Gramáticas Tree-sitter do Zed (WASM) não são usadas; o Codis aproveita só as palavras literais de `highlights.scm`.
-- Linguagens por nome de arquivo sem extensão (por exemplo `Dockerfile`) não são associadas.
+*   Sem execução de código: extensões que só têm código são recusadas na instalação, com o motivo.
+*   Formatos novos entram registrando um leitor em `src/extcompat/formats/`; o instalador, o diálogo e a busca não precisam mudar.
+*   Realce simplificado: gramáticas que dependem de `end` com referência ao `begin`, de recursos de regex que o Python não tem, ou de padrões com risco de backtracking explosivo, têm essas regras descartadas.
+*   Temas de ícones, language servers embutidos, atalhos, menus e configurações do VS Code são ignorados e listados.
+*   Esquemas Neovim em Lua só são lidos quando as cores estão escritas por extenso (`nvim_set_hl(0, "Normal", { fg = "#..." })`); paletas montadas por variáveis não são avaliadas.
+*   Gramáticas Tree-sitter do Zed (WASM) não são usadas; o Codis aproveita só as palavras literais de `highlights.scm`.
+*   Linguagens por nome de arquivo sem extensão (por exemplo `Dockerfile`) não são associadas.
 
 ## Segurança
 
@@ -110,10 +110,10 @@ Desligado por padrão. O Codis não embute interpretador nenhum: ele **delega a 
 
 ### Como liberar
 
-1. No diálogo de extensões, **Execução de código...** abre o aviso geral. Para liberar é preciso marcar as três caixas (risco imenso, auditoria prévia, assunção dos riscos) e digitar `ASSUMO O RISCO`.
-2. Selecione a extensão e use **Executar código...**. O diálogo mostra autor, versão, runtime, arquivo de entrada, número de arquivos, o **SHA-256** do conteúdo e os comandos que irão para a paleta; há um botão para abrir a pasta e auditar. Marque as caixas e digite a frase pedida (`EXECUTAR` no isolamento básico; veja *Permissões por extensão*).
-3. Os comandos aparecem na paleta (`Ctrl+Shift+P`). O processo só é iniciado quando você usa um deles, e o Codis confere o SHA-256 outra vez nesse momento. Se qualquer arquivo mudou, a confirmação deixa de valer e é preciso confirmar de novo.
-4. **Parar código** encerra o processo e tira os comandos da paleta. **Ver saída** mostra o que a extensão escreveu. **Escolher executável...** define qual `node` ou `python` usar. **Permissões...** reabre a confirmação para mudar o que a extensão pode fazer; mudar as permissões reinicia o processo.
+1.  No diálogo de extensões, **Execução de código...** abre o aviso geral. Para liberar é preciso marcar as três caixas (risco imenso, auditoria prévia, assunção dos riscos) e digitar `ASSUMO O RISCO`.
+2.  Selecione a extensão e use **Executar código...**. O diálogo mostra autor, versão, runtime, arquivo de entrada, número de arquivos, o **SHA-256** do conteúdo e os comandos que irão para a paleta; há um botão para abrir a pasta e auditar. Marque as caixas e digite a frase pedida (`EXECUTAR` no isolamento básico; veja *Permissões por extensão*).
+3.  Os comandos aparecem na paleta (`Ctrl+Shift+P`). O processo só é iniciado quando você usa um deles, e o Codis confere o SHA-256 outra vez nesse momento. Se qualquer arquivo mudou, a confirmação deixa de valer e é preciso confirmar de novo.
+4.  **Parar código** encerra o processo e tira os comandos da paleta. **Ver saída** mostra o que a extensão escreveu. **Escolher executável...** define qual `node` ou `python` usar. **Permissões...** reabre a confirmação para mudar o que a extensão pode fazer; mudar as permissões reinicia o processo.
 
 No Open VSX, com a execução ligada, o Codis lembra de auditar a extensão antes de baixá-la e mostra o link da página dela.
 
@@ -146,11 +146,11 @@ No Node, as permissões viram flags do modelo de permissões (`--allow-child-pro
 
 Valem no isolamento básico; cada permissão acima remove o limite correspondente.
 
-- **Ambiente reduzido:** sem variáveis de credencial (`*TOKEN*`, `*KEY*`, `*SECRET*`...), `HOME` apontando para a pasta de dados da extensão.
-- **Node:** quando o Node tem o modelo de permissões (20+), leitura só na pasta da extensão e gravação só na pasta de dados; `child_process` e `worker_threads` ficam bloqueados. Sem ele, o diálogo avisa que não há isolamento de arquivos.
-- **Python:** modo isolado (`-I`), com um gancho de auditoria que bloqueia criação de processos, `ctypes` e leitura ou gravação fora das pastas permitidas.
-- **Rede não é restringida** em nenhum dos dois.
-- **Tempo e volume:** um comando sem sinal do processo por 120 s é encerrado (esperar uma resposta sua não conta), mensagens grandes demais ou em enxurrada derrubam o processo, e o Node roda com heap limitado.
-- **Pelo Codis:** só o editor ativo é visto e editado, uma edição por vez, e a extensão não toca nos outros arquivos do projeto.
+*   **Ambiente reduzido:** sem variáveis de credencial (`*TOKEN*`, `*KEY*`, `*SECRET*`...), `HOME` apontando para a pasta de dados da extensão.
+*   **Node:** quando o Node tem o modelo de permissões (20+), leitura só na pasta da extensão e gravação só na pasta de dados; `child_process` e `worker_threads` ficam bloqueados. Sem ele, o diálogo avisa que não há isolamento de arquivos.
+*   **Python:** modo isolado (`-I`), com um gancho de auditoria que bloqueia criação de processos, `ctypes` e leitura ou gravação fora das pastas permitidas.
+*   **Rede não é restringida** em nenhum dos dois.
+*   **Tempo e volume:** um comando sem sinal do processo por 120 s é encerrado (esperar uma resposta sua não conta), mensagens grandes demais ou em enxurrada derrubam o processo, e o Node roda com heap limitado.
+*   **Pelo Codis:** só o editor ativo é visto e editado, uma edição por vez, e a extensão não toca nos outros arquivos do projeto.
 
 O estado (liga geral, confirmações e permissões por extensão) fica em `extension_code.json`, ao lado da pasta das extensões. Confirmações antigas, sem permissões, continuam valendo como isolamento básico.

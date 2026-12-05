@@ -2,18 +2,18 @@
 
 O Codis possui um terminal integrado completo com suporte a múltiplos shells e REPLs interativos.
 
----
+***
 
 ## Abrindo o Terminal
 
 | Método | Ação |
 |--------|------|
-| `Ctrl+`` ` `` | Abre o painel inferior na aba Terminal |
+| `Ctrl+`` ` \`\` | Abre o painel inferior na aba Terminal |
 | Menu **Terminal → Novo Terminal** | Abre um novo terminal adicional |
 | Menu **Terminal → Novo Terminal** | Cria nova instância |
 | Painel inferior → aba **Terminal** | Clique direto |
 
----
+***
 
 ## Shells Suportados
 
@@ -112,17 +112,17 @@ Nada é aberto na rede: o único ponto de acesso é a aba do terminal.
 
 Comportamento:
 
-- O código roda numa thread própria, então a interface continua respondendo. **Ctrl+C** interrompe o que estiver em execução,
-  inclusive um laço infinito; código preso em chamada nativa só para quando ela retornar.
-- Para mexer em widgets com segurança, use `ui(...)`; chamadas diretas ao Tk a partir do REPL são repassadas à thread principal
-  pelo `_tkinter`, mas estruturas do Codis alteradas ao mesmo tempo pela interface podem sofrer condições de corrida.
-- `print`, erros e tracebacks aparecem na aba. `exit()` não fecha o Codis e `input()` falha com `EOFError`.
-- Fechar a aba interrompe o código em execução. O que foi alterado no processo continua valendo até reiniciar o Codis.
-- O seletor de shell padrão (`default_shell`) não lista essa opção, para que ela nunca abra sem um clique deliberado.
+*   O código roda numa thread própria, então a interface continua respondendo. **Ctrl+C** interrompe o que estiver em execução,
+    inclusive um laço infinito; código preso em chamada nativa só para quando ela retornar.
+*   Para mexer em widgets com segurança, use `ui(...)`; chamadas diretas ao Tk a partir do REPL são repassadas à thread principal
+    pelo `_tkinter`, mas estruturas do Codis alteradas ao mesmo tempo pela interface podem sofrer condições de corrida.
+*   `print`, erros e tracebacks aparecem na aba. `exit()` não fecha o Codis e `input()` falha com `EOFError`.
+*   Fechar a aba interrompe o código em execução. O que foi alterado no processo continua valendo até reiniciar o Codis.
+*   O seletor de shell padrão (`default_shell`) não lista essa opção, para que ela nunca abra sem um clique deliberado.
 
 Se nenhum shell ou REPL estiver disponível, o fallback final é `cmd.exe` no Windows ou `/bin/sh` no Linux/macOS.
 
----
+***
 
 ## Configurações do Terminal
 
@@ -134,7 +134,7 @@ Se nenhum shell ou REPL estiver disponível, o fallback final é `cmd.exe` no Wi
 
 O shell padrão pode ser alterado via `Ctrl+,` ou clicando no nome do shell na barra de status do terminal.
 
----
+***
 
 ## Operações Disponíveis
 
@@ -182,7 +182,7 @@ Para outras linguagens sem runner configurado, a barra de status exibe um aviso 
 
 Selecione um trecho de código e use **Terminal → Executar Seleção** para enviar diretamente ao terminal ativo. Se nenhum texto estiver selecionado, envia a linha atual.
 
----
+***
 
 ## Diretório de Trabalho
 
@@ -192,7 +192,7 @@ Ao abrir um workspace após o terminal já estar ativo, o diretório de trabalho
 
 Em alguns casos, pode ser preciso confirmar o comando para entrar no diretório (embora nos testes isso só tenha ocorrido algumas vezes em powershell).
 
----
+***
 
 ## Múltiplas Instâncias
 
@@ -200,22 +200,22 @@ O Codis suporta múltiplas instâncias de terminal simultâneas. Cada instância
 
 Navegue entre instâncias usando as abas internas do terminal ou criando novas via **Terminal → Novo Terminal**.
 
----
+***
 
 ## Easter Eggs via Terminal
 
 O Codis possui easter eggs ocultos que podem ser ativados via comandos especiais no terminal. Use o prefixo `/codis` seguido de um código secreto. Os easter eggs ativam efeitos visuais e animações especiais na interface.
 Dica Direta: Konami Code.
 
----
+***
 
 ## Modo K-UI: Terminal Flutuante
 
 Quando o **K-UI** está ativo, o painel de Terminal pode ser "despluggado" para uma janela flutuante independente:
 
-1. Clique com botão direito na aba "Terminal" no painel inferior
-2. Selecione **⊞ Despluggar 'terminal'**
+1.  Clique com botão direito na aba "Terminal" no painel inferior
+2.  Selecione **⊞ Despluggar 'terminal'**
 
 A janela flutuante pode ser movida e redimensionada livremente. Para reancorá-la, clique com botão direito na aba novamente.
 
-Ver [K-UI](kui.md) para mais detalhes sobre painéis flutuantes.
+Ver [K-UI](kui) para mais detalhes sobre painéis flutuantes.

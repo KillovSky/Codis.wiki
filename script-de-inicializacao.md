@@ -2,21 +2,21 @@
 
 O `~/.codis/startup.py` é um script pessoal que o Codis executa a cada abertura, depois que os plugins carregam. Serve para ajustes pequenos demais para virar um plugin: um atalho, um comando, uma reação a um evento, uma configuração.
 
-Dentro dele existe um objeto `api`, o mesmo [`PluginAPI`](plugins.md) que os plugins recebem. Tudo o que um plugin consegue registrar, o script também consegue, e é desfeito sozinho quando o script é recarregado.
+Dentro dele existe um objeto `api`, o mesmo [`PluginAPI`](plugins) que os plugins recebem. Tudo o que um plugin consegue registrar, o script também consegue, e é desfeito sozinho quando o script é recarregado.
 
 ## Como abrir e editar
 
-1. Abra a paleta de comandos e rode **Plugins: Abrir script de inicialização**. Se o arquivo não existir, ele é criado com um modelo e aberto no editor.
-2. Escreva o código usando `api`.
-3. Salve. O script é recarregado na hora, sem reiniciar o Codis.
+1.  Abra a paleta de comandos e rode **Plugins: Abrir script de inicialização**. Se o arquivo não existir, ele é criado com um modelo e aberto no editor.
+2.  Escreva o código usando `api`.
+3.  Salve. O script é recarregado na hora, sem reiniciar o Codis.
 
 O mesmo vale para o botão correspondente da tela inicial do Codis (launcher).
 
 ## Quando ele roda
 
-- **Na abertura**, depois do carregamento dos plugins e antes do evento `app_ready`. Ele roda na thread da interface, então um script lento atrasa a abertura. Acima de 250 ms o Codis registra um aviso no log.
-- **Ao salvar** o próprio `startup.py` no Codis (desligável, veja abaixo).
-- **Pelo comando** *Plugins: Recarregar script de inicialização*.
+*   **Na abertura**, depois do carregamento dos plugins e antes do evento `app_ready`. Ele roda na thread da interface, então um script lento atrasa a abertura. Acima de 250 ms o Codis registra um aviso no log.
+*   **Ao salvar** o próprio `startup.py` no Codis (desligável, veja abaixo).
+*   **Pelo comando** *Plugins: Recarregar script de inicialização*.
 
 A cada recarga, tudo o que a execução anterior registrou (comandos, atalhos, menus, eventos, timers, painéis) é desfeito antes de o código rodar de novo. Não é preciso escrever limpeza.
 
@@ -32,7 +32,7 @@ Um arquivo que só tem comentários e a docstring inicial, como o modelo recém-
 
 ## Opções que podem ser alteradas
 
-Todas são chamadas em `api`. As assinaturas completas estão em `src/plugins/api.py` e os exemplos de cada grupo na página de [Plugins](plugins.md).
+Todas são chamadas em `api`. As assinaturas completas estão em `src/plugins/api.py` e os exemplos de cada grupo na página de [Plugins](plugins).
 
 ### Comandos e atalhos
 
@@ -55,7 +55,7 @@ api.on_lang("python", lambda path: api.show_message("Python aberto"))
 api.once("app_ready", lambda: api.show_message("Pronto"))
 ```
 
-Eventos disponíveis: `app_ready`, `app_exit`, `file_open`, `file_close`, `file_save`, `after_save`, `before_save`, `before_format`, `after_format`, `text_change`, `tab_change`, `cursor_move`, `lint_complete`, `theme_change`, `lang_change`, `workspace_set`, `workspace_close`, `git_commit`. O argumento de cada um está na tabela de eventos de [Plugins](plugins.md). O handler declara só os argumentos que quer receber.
+Eventos disponíveis: `app_ready`, `app_exit`, `file_open`, `file_close`, `file_save`, `after_save`, `before_save`, `before_format`, `after_format`, `text_change`, `tab_change`, `cursor_move`, `lint_complete`, `theme_change`, `lang_change`, `workspace_set`, `workspace_close`, `git_commit`. O argumento de cada um está na tabela de eventos de [Plugins](plugins). O handler declara só os argumentos que quer receber.
 
 ### Interface
 
@@ -123,6 +123,6 @@ Para adiar trabalho pesado sem atrasar a abertura, use `api.set_timeout(0, funca
 
 ## Cuidados
 
-- O script roda dentro do processo do Codis, com as permissões dele e sem a verificação de segurança aplicada a plugins. Escreva ali apenas o que você entende.
-- Mantenha-o curto e rápido. Trabalho demorado vai para um [plugin](plugins.md) ou para uma thread própria.
-- Se o script quebrar a abertura, renomeie ou apague `~/.codis/startup.py`: o Codis volta a abrir normalmente.
+*   O script roda dentro do processo do Codis, com as permissões dele e sem a verificação de segurança aplicada a plugins. Escreva ali apenas o que você entende.
+*   Mantenha-o curto e rápido. Trabalho demorado vai para um [plugin](plugins) ou para uma thread própria.
+*   Se o script quebrar a abertura, renomeie ou apague `~/.codis/startup.py`: o Codis volta a abrir normalmente.

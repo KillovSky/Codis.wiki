@@ -29,8 +29,8 @@ def deactivate() -> None:
 
 ## Instalação
 
-- **Copiando** o arquivo ou a pasta para `~/.codis/plugins/` e reiniciando (ou usando *Recarregar*).
-- **Pela interface**: menu Plugins, *Instalar de arquivo*, ou o painel de Plugins (loja).
+*   **Copiando** o arquivo ou a pasta para `~/.codis/plugins/` e reiniciando (ou usando *Recarregar*).
+*   **Pela interface**: menu Plugins, *Instalar de arquivo*, ou o painel de Plugins (loja).
 
 Plugins em pasta podem ter vários arquivos e usar imports relativos (`from .util import x`).
 
@@ -38,8 +38,8 @@ Plugins em pasta podem ter vários arquivos e usar imports relativos (`from .uti
 
 Um plugin roda dentro do processo do Codis, com as mesmas permissões dele. Por isso a verificação feita antes de carregar é um aviso ao usuário, não uma barreira: ela ajuda a perceber o que merece atenção, e não impede um plugin malicioso e determinado.
 
-- **Bloqueados** (pedem confirmação explícita na instalação; no carregamento automático são recusados): imports de `os`, `subprocess`, `socket`, `ctypes`, `importlib`, entre outros, e chamadas a `eval`, `exec`, `compile`, `__import__`, além de acesso a atributos internos (`__subclasses__`, `__globals__`...).
-- **Com aviso** (mostrados ao instalar): `pathlib`, `shutil`, `requests`, `urllib`, `threading`, `sqlite3`, `sys`, entre outros.
+*   **Bloqueados** (pedem confirmação explícita na instalação; no carregamento automático são recusados): imports de `os`, `subprocess`, `socket`, `ctypes`, `importlib`, entre outros, e chamadas a `eval`, `exec`, `compile`, `__import__`, além de acesso a atributos internos (`__subclasses__`, `__globals__`...).
+*   **Com aviso** (mostrados ao instalar): `pathlib`, `shutil`, `requests`, `urllib`, `threading`, `sqlite3`, `sys`, entre outros.
 
 A análise cobre todos os arquivos `.py` do plugin e usa a AST; imports citados em comentários ou textos não contam. A confiança dada a um plugin vale para o conteúdo inteiro dele: se qualquer arquivo mudar, a análise é refeita.
 
@@ -47,9 +47,9 @@ Plugins não leem nem alteram configurações que guardam credenciais (`*token*`
 
 ## Dependências e compatibilidade
 
-- `dependencies=["outro_plugin"]` faz o `outro_plugin` carregar primeiro; se ele não existir ou falhar, o plugin não carrega, e dependência circular é recusada.
-- `min_codis` e `api_version` são conferidos: um plugin que exige um Codis mais novo, ou uma API de versão maior que a atual (`4.x`), não é executado.
-- `api.require("outro_plugin")` devolve o módulo de outro plugin ativo ou levanta `LookupError`.
+*   `dependencies=["outro_plugin"]` faz o `outro_plugin` carregar primeiro; se ele não existir ou falhar, o plugin não carrega, e dependência circular é recusada.
+*   `min_codis` e `api_version` são conferidos: um plugin que exige um Codis mais novo, ou uma API de versão maior que a atual (`4.x`), não é executado.
+*   `api.require("outro_plugin")` devolve o módulo de outro plugin ativo ou levanta `LookupError`.
 
 ## API do plugin
 
@@ -239,18 +239,18 @@ Outros métodos públicos de `PluginAPI` (assinaturas em `src/plugins/api.py`).
 | `watch_config(key, callback)` / `migrate_config(migrations)` | Observa mudanças de uma chave / renomeia chaves de configuração |
 | `read_clipboard()` / `write_clipboard(text)` | Lê / grava a área de transferência |
 
----
+***
 
 ## Script de inicialização do usuário
 
 Para ajustes pessoais pequenos demais para virar um plugin, existe `~/.codis/startup.py`. Ele roda depois que os plugins carregam, com um `api` no escopo (a mesma `PluginAPI`).
 
-- *Plugins: Abrir script de inicialização* cria o arquivo a partir de um modelo e o abre.
-- Salvar o arquivo no editor o recarrega; o que a execução anterior registrou é desfeito antes.
-- *Plugins: Recarregar script de inicialização* faz o mesmo sem salvar e mostra os erros numa janela.
-- Um arquivo só com comentários é ignorado, e um script que passa de 250 ms gera um aviso no log.
+*   *Plugins: Abrir script de inicialização* cria o arquivo a partir de um modelo e o abre.
+*   Salvar o arquivo no editor o recarrega; o que a execução anterior registrou é desfeito antes.
+*   *Plugins: Recarregar script de inicialização* faz o mesmo sem salvar e mostra os erros numa janela.
+*   Um arquivo só com comentários é ignorado, e um script que passa de 250 ms gera um aviso no log.
 
-Tudo o que o script pode alterar, com exemplos, está em [Script de inicialização](script-de-inicializacao.md).
+Tudo o que o script pode alterar, com exemplos, está em [Script de inicialização](script-de-inicializacao).
 
 ## Recarregar ao salvar
 
@@ -290,7 +290,7 @@ class PluginManifest:
 
 ## Extensões de outros editores
 
-Temas, snippets e linguagens de extensões do VS Code, Sublime, JetBrains, Emacs, Eclipse, Pulsar, Notepad++, Geany, Kate, gedit, Helix e outros podem ser importados sem escrever plugin: veja [Extensões de outros editores](extensoes-compat.md). O código dessas extensões não é executado.
+Temas, snippets e linguagens de extensões do VS Code, Sublime, JetBrains, Emacs, Eclipse, Pulsar, Notepad++, Geany, Kate, gedit, Helix e outros podem ser importados sem escrever plugin: veja [Extensões de outros editores](extensoes-compat). O código dessas extensões não é executado.
 
 ## Plugins em ZIP
 

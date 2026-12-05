@@ -2,7 +2,7 @@
 
 Esta página documenta os recursos únicos do Codis que o diferenciam de outros editores.
 
----
+***
 
 ## Vim Mode
 
@@ -10,25 +10,25 @@ O Vim Mode do Codis é uma implementação imersiva que vai além de um simples 
 
 ### Ativando o Vim Mode
 
-- `Ctrl+Alt+V`
-- Menu **Ferramentas → ⌨️ Vim Mode (toggle)**
+*   `Ctrl+Alt+V`
+*   Menu **Ferramentas → ⌨️ Vim Mode (toggle)**
 
 > **Nota:** Vim Mode e K-UI são mutuamente exclusivos. Ativar um desativa o outro.
 
 ### O Que Acontece ao Ativar
 
-1. Uma janela `Toplevel` separada é criada com aparência de terminal (fundo escuro, fonte monoespaçada).
-2. O conteúdo do arquivo ativo é copiado para o editor interno da janela CLI.
-3. A interface principal do Codis continua ativa em segundo plano.
-4. O rodapé da janela CLI exibe: modo atual | nome do arquivo | linha:coluna | indicador de modificação.
-5. A interface principal tem seu chrome ocultado (sidebar, Activity Bar, tabbar, breadcrumb, barra de status) para foco total.
+1.  Uma janela `Toplevel` separada é criada com aparência de terminal (fundo escuro, fonte monoespaçada).
+2.  O conteúdo do arquivo ativo é copiado para o editor interno da janela CLI.
+3.  A interface principal do Codis continua ativa em segundo plano.
+4.  O rodapé da janela CLI exibe: modo atual | nome do arquivo | linha:coluna | indicador de modificação.
+5.  A interface principal tem seu chrome ocultado (sidebar, Activity Bar, tabbar, breadcrumb, barra de status) para foco total.
 
 ### Modos Implementados
 
 | Modo | Cursor | Como Entrar |
 |------|--------|------------|
 | `NORMAL` | Bloco (█) | Esc; padrão ao abrir |
-| `INSERT` | Barra (\|) | `i`, `a`, `o`, `I`, `A`, `O` |
+| `INSERT` | Barra (|) | `i`, `a`, `o`, `I`, `A`, `O` |
 | `VISUAL` | Bloco (violeta) | `v` |
 | `V-LINE` | Bloco (violeta) | `V` |
 | `REPLACE` | Underline (vermelho) | `r` |
@@ -68,7 +68,7 @@ O Vim Mode do Codis é uma implementação imersiva que vai além de um simples 
 
 Use `:q`, `:q!` ou `:wq` dentro da janela CLI, ou `Ctrl+Alt+V` na janela principal do Codis.
 
----
+***
 
 ## Zen Mode
 
@@ -76,21 +76,21 @@ O Zen Mode remove todas as distrações para foco total no código.
 
 ### Ativando
 
-- `Ctrl+Alt+Z`
-- Menu **Ferramentas → Zen Mode**
+*   `Ctrl+Alt+Z`
+*   Menu **Ferramentas → Zen Mode**
 
 ### O Que o Zen Mode Faz
 
-- Oculta: sidebar, painel inferior, Activity Bar, botões flutuantes
-- Ativa tela cheia (`-fullscreen`)
-- Exibe uma label discreta no rodapé: "Zen Mode [Esc para sair]"
-- Inicia o **Zen Media Player** automaticamente (se playlist configurada e `zen_media_autoplay: true`)
+*   Oculta: sidebar, painel inferior, Activity Bar, botões flutuantes
+*   Ativa tela cheia (`-fullscreen`)
+*   Exibe uma label discreta no rodapé: "Zen Mode \[Esc para sair]"
+*   Inicia o **Zen Media Player** automaticamente (se playlist configurada e `zen_media_autoplay: true`)
 
 ### Saindo do Zen Mode
 
 Pressione `Esc` ou use `Ctrl+Alt+Z` novamente.
 
----
+***
 
 ## Zen Media Player
 
@@ -101,9 +101,10 @@ O **Zen Media** é um player de midia integrado, projetado para criar uma atmosf
 **Ferramentas → Zen Media Config...** (ou via Spotlight no K-UI).
 
 No diálogo de configuração:
-- Adicione arquivos de midia à playlist
-- Configure autoplay ao entrar no Zen Mode
-- Ajuste volume e modo de repetição
+
+*   Adicione arquivos de midia à playlist
+*   Configure autoplay ao entrar no Zen Mode
+*   Ajuste volume e modo de repetição
 
 ### Zen Player (interface)
 
@@ -116,9 +117,12 @@ Abra com **Ferramentas → Workspace & Editor → Zen Player**. Funciona dentro 
 | **Capa** | 1) imagem com o **mesmo nome** do áudio na pasta; 2) `cover`/`folder`/`front`/`album`/`artwork` na pasta; 3) arte embutida (requer `mutagen`); 4) miniatura via `ffmpeg`, se instalado; 5) capa gerada. A cor de destaque da interface vem da capa. |
 | **Metadados** | Título/artista/álbum via `mutagen`; sem tags, usa o nome do arquivo (`Artista - Título` é separado). |
 | **Equalizador** | 10 bandas (31 Hz–16 kHz, ±12 dB), pré-amp automático contra clipping, 13 presets (Flat, Bass Boost, Treble Boost, Vocal, Rock, Pop, Jazz, Classical, Electronic, Hip-Hop, Acoustic, Lo-fi, Late Night) e presets próprios (**Salvar preset**). Arraste as bandas, use a roda do mouse (±0,5 dB) ou duplo clique para zerar uma banda. |
+| **Vídeo** | Arquivos de vídeo (`.mp4`, `.mkv`, `.webm`, `.avi`, `.mov` etc.) e links do YouTube tocam **dentro do player**: na janela flutuante o vídeo ocupa o lugar da capa; no dock ele aparece numa área acima da barra. Ao parar, ou em faixas de áudio, a capa volta. |
 | **Minimizar** | Esconde o player e mostra a bolinha (`ZenMiniOrb`); clicar nela volta ao player. |
 
 Preferências persistidas em `config.json`: `zen_player_mode` (`floating`/`docked`), `zen_player_geometry`, `zen_player_topmost`, `zen_eq_gains`, `zen_eq_enabled`, `zen_eq_custom`, `zen_media_volume`, `zen_media_shuffle`, `zen_media_repeat`, `zen_media_playlist`.
+
+Vídeo exige **python-mpv** (com libmpv) ou **python-vlc** (com o VLC) instalados. O vídeo é desenhado numa janela nativa do próprio player, então encaixar, destacar ou ocultar o player não interrompe a reprodução: a faixa é reaberta na mesma posição (sem o vídeo, se o player estiver oculto, e com o vídeo ao voltar). A janela antiga só é destruída depois que o backend para de desenhar nela. No macOS e em sessões Wayland puras o mpv/VLC não conseguem desenhar dentro de uma janela do Tk; nesses casos só o áudio toca.
 
 O equalizador é aplicado ao vivo no **mpv** (filtro `af` com `equalizer` do ffmpeg) e no **VLC** (`AudioEqualizer`).
 
@@ -135,11 +139,11 @@ O equalizador é aplicado ao vivo no **mpv** (filtro `af` com `equalizer` do ffm
 
 ### Fluxo
 
-1. Ao entrar no Zen Mode com faixas na playlist, o player é exibido no modo salvo.
-2. Minimizar mostra a **ZenMiniOrb** no canto inferior direito; clicar nela reabre o player.
-3. Ao sair do Zen Mode apenas a bolinha é ocultada; o player (janela ou dock) e a reprodução continuam.
+1.  Ao entrar no Zen Mode com faixas na playlist, o player é exibido no modo salvo.
+2.  Minimizar mostra a **ZenMiniOrb** no canto inferior direito; clicar nela reabre o player.
+3.  Ao sair do Zen Mode apenas a bolinha é ocultada; o player (janela ou dock) e a reprodução continuam.
 
----
+***
 
 ## Focus Mode
 
@@ -151,10 +155,12 @@ Menu **Ferramentas → Focus Mode**.
 
 **Efeito:** editores inativos recebem `bg = t.bg` (mais claro/escuro) em vez de `t.editor_bg`, criando contraste visual entre a aba ativa e as demais.
 
----
+***
 
 ## Easter Eggs
-- Er...nada aqui!
+
+*   Er...nada aqui!
+
 <!--O Codis possui easter eggs ocultos descobertos via comandos especiais no terminal integrado.
 
 ### Como Ativar
@@ -171,24 +177,25 @@ O clássico Konami Code (↑↑↓↓←→←→BA) pode ser digitado no campo 
 
 Os easter eggs são gerenciados pela classe `EasterEggManager` (`src/ui/easter_eggs.py`). Os efeitos incluem animações visuais sobre a interface principal, partículas e mudanças temporárias de cores.-->
 
----
+***
 
 ## Modo Somente Leitura
 
 **Ferramentas → Modo Somente Leitura** alterna o editor ativo entre editável e `state="disabled"`.
 
 No modo somente leitura:
-- Nenhuma digitação é possível
-- Atalhos de edição são ignorados
-- A barra de status indica o estado
 
----
+*   Nenhuma digitação é possível
+*   Atalhos de edição são ignorados
+*   A barra de status indica o estado
+
+***
 
 ## Modo Sobrescrita
 
 Pressione `Insert` para alternar entre modo de **inserção** (padrão) e **sobrescrita** (cada tecla substitui o caractere à frente do cursor em vez de inserir).
 
----
+***
 
 ## Propriedade Exclusiva: Histórico de Colagem (Clipboard Ring)
 
@@ -196,21 +203,21 @@ O Codis mantém um histórico das últimas **50 entradas** copiadas/recortadas. 
 
 O histórico é mantido em memória durante a sessão.
 
----
+***
 
 ## Barra de Título Nativa Colorida (Windows 11)
 
-No Windows 11, o Codis colore automaticamente a barra de título nativa da janela para combinar com o tema ativo, usando `DwmSetWindowAttribute` (DWMWA_CAPTION_COLOR).
+No Windows 11, o Codis colore automaticamente a barra de título nativa da janela para combinar com o tema ativo, usando `DwmSetWindowAttribute` (DWMWA\_CAPTION\_COLOR).
 
 Isso dá ao Codis uma aparência nativa integrada, sem necessidade de configuração.
 
----
+***
 
 ## Novas Janelas
 
 **Arquivo → Nova Janela** lança uma nova instância independente do Codis no mesmo processo Python (`python -m src`). Múltiplas instâncias são totalmente independentes e compartilham apenas as configurações em `config.json`.
 
----
+***
 
 ## Tela Inicial (Launcher)
 
@@ -220,14 +227,14 @@ Uma área de trabalho para abrir o editor e todas as ferramentas com um clique:
 python run.py home            # ou --home
 ```
 
-- **Recentes:** as últimas pastas e arquivos abertos no editor aparecem no topo, e um clique os abre. O botão direito mostra o item no gerenciador de arquivos ou o remove da lista.
-- **Atalhos:** abrir pasta ou arquivo no editor, **clonar um repositório** (o clone roda em segundo plano e oferece abrir o projeto ao terminar), seu `startup.py`, as pastas de plugins e de configuração e a documentação.
-- **Ferramentas por categoria** (Desenvolvimento, Mídia e arte, Utilitários, Produtividade, Sistema), com ícones desenhados no próprio Codis, então aparecem iguais em qualquer sistema.
-- **Barra de tarefas** com o botão do editor, os atalhos fixados, a descrição do atalho sob o mouse e o relógio. Clique com o botão direito numa ferramenta para **fixar ou remover** da barra (até 8); a escolha fica em `launcher_dock`.
-- **Teclado:** as setas movem a seleção entre os atalhos e `Enter` abre o selecionado. Digite em qualquer lugar (ou `Ctrl+F`) para filtrar por nome, descrição ou comando, sem diferenciar acentos; `Enter` abre o primeiro resultado e `Esc` limpa.
-- **Botão direito** numa ferramenta oferece abrir com uma pasta ou arquivo (Git, Terminal, Busca, Dependências, Servidor local, Lixeira, Editor de imagens, Preview, Fluxograma, Visualizador hex, ZIP, Diff e o próprio editor).
-- Cada ferramenta abre em **outro processo**, então a tela inicial continua aberta enquanto você as usa. O editor abre com `--editor`, que ignora a preferência abaixo; `--editor arquivo:linha` abre o arquivo já na linha indicada.
-- Para começar sempre por ela, use `startup_screen = launcher` em **Configurações → Interface & Layout → Tela ao Iniciar**. Arquivos passados na linha de comando continuam abrindo direto no editor, e **Arquivo → Abrir Tela Inicial** abre a tela a qualquer momento.
+*   **Recentes:** as últimas pastas e arquivos abertos no editor aparecem no topo, e um clique os abre. O botão direito mostra o item no gerenciador de arquivos ou o remove da lista.
+*   **Atalhos:** abrir pasta ou arquivo no editor, **clonar um repositório** (o clone roda em segundo plano e oferece abrir o projeto ao terminar), seu `startup.py`, as pastas de plugins e de configuração e a documentação.
+*   **Ferramentas por categoria** (Desenvolvimento, Mídia e arte, Utilitários, Produtividade, Sistema), com ícones desenhados no próprio Codis, então aparecem iguais em qualquer sistema.
+*   **Barra de tarefas** com o botão do editor, os atalhos fixados, a descrição do atalho sob o mouse e o relógio. Clique com o botão direito numa ferramenta para **fixar ou remover** da barra (até 8); a escolha fica em `launcher_dock`.
+*   **Teclado:** as setas movem a seleção entre os atalhos e `Enter` abre o selecionado. Digite em qualquer lugar (ou `Ctrl+F`) para filtrar por nome, descrição ou comando, sem diferenciar acentos; `Enter` abre o primeiro resultado e `Esc` limpa.
+*   **Botão direito** numa ferramenta oferece abrir com uma pasta ou arquivo (Git, Terminal, Busca, Dependências, Servidor local, Lixeira, Editor de imagens, Preview, Fluxograma, Visualizador hex, ZIP, Diff e o próprio editor).
+*   Cada ferramenta abre em **outro processo**, então a tela inicial continua aberta enquanto você as usa. O editor abre com `--editor`, que ignora a preferência abaixo; `--editor arquivo:linha` abre o arquivo já na linha indicada.
+*   Para começar sempre por ela, use `startup_screen = launcher` em **Configurações → Interface & Layout → Tela ao Iniciar**. Arquivos passados na linha de comando continuam abrindo direto no editor, e **Arquivo → Abrir Tela Inicial** abre a tela a qualquer momento.
 
 ### Ferramentas que só existem fora do editor
 
@@ -327,12 +334,13 @@ python run.py render relatorio.md
 python run.py stats src/
 ```
 
----
+***
 
 ## Reinício do Processo
 
 **Arquivo → Reiniciar** salva todos os arquivos modificados e reinicia o processo do Codis:
-- No **Linux/macOS**: usa `os.execv()` para substituir o processo atual.
-- No **Windows**: lança um novo processo com `subprocess.Popen` e destrói a janela atual.
+
+*   No **Linux/macOS**: usa `os.execv()` para substituir o processo atual.
+*   No **Windows**: lança um novo processo com `subprocess.Popen` e destrói a janela atual.
 
 O workspace e a sessão são salvos antes do reinício para que tudo seja restaurado.

@@ -2,20 +2,20 @@
 
 O **KDocs** (`src/editor/kdocs.py`) é o sistema de documentação integrado ao Codis. Ele analisa comentários e docstrings nativamente em 27 linguagens (mais um perfil genérico de fallback) e exibe um balloon de documentação rico ao passar o mouse sobre qualquer símbolo documentado - sem depender de LSP.
 
----
+***
 
 ## O Que é o KDocs?
 
 O KDocs é um motor de análise estática que funciona **diretamente sobre o texto do arquivo**, detectando automaticamente o estilo de documentação pela extensão do arquivo:
 
-- **Detecção automática de linguagem** - `.py` → Python, `.rs` → Rust, `.go` → Go, etc.
-- **Badge de linguagem colorido** no balloon - `PYTHON` azul `#3572a5`, `RUST` laranja `#dea584`, `GO` ciano `#00add8`
-- **Múltiplos estilos por linguagem** - Python suporta Google Style, NumPy Style e Sphinx/reST simultaneamente
-- **Anotações `@kdocs:`** em qualquer linguagem (comentários da própria linguagem)
-- **Cache LRU de 64 entradas** para performance em arquivos grandes
-- **Integração com o Painel Docs** - lista filtrável de todos os símbolos documentados do arquivo ativo
+*   **Detecção automática de linguagem** - `.py` → Python, `.rs` → Rust, `.go` → Go, etc.
+*   **Badge de linguagem colorido** no balloon - `PYTHON` azul `#3572a5`, `RUST` laranja `#dea584`, `GO` ciano `#00add8`
+*   **Múltiplos estilos por linguagem** - Python suporta Google Style, NumPy Style e Sphinx/reST simultaneamente
+*   **Anotações `@kdocs:`** em qualquer linguagem (comentários da própria linguagem)
+*   **Cache LRU de 64 entradas** para performance em arquivos grandes
+*   **Integração com o Painel Docs** - lista filtrável de todos os símbolos documentados do arquivo ativo
 
----
+***
 
 ## Detecção Automática de Linguagem
 
@@ -53,7 +53,8 @@ O KDocs detecta a linguagem pela extensão do arquivo e seleciona o parser corre
 | outras extensões | Genérico (fallback) | JSDoc | `Doc` lilás `#cba6f7` (cor padrão) |
 
 > Linguagens sem cor de badge própria no código (SQL, Shell, YAML, HTML, CSS, SCSS, JSX, TOML) usam a cor padrão lilás `#cba6f7` reservada para `jsdoc`/fallback.
----
+
+***
 
 ## Estilos de Documentação Suportados
 
@@ -209,7 +210,7 @@ int net_init(const char* host, int port);
 public static string ToBase64(string input) { ... }
 ```
 
----
+***
 
 ## Anotações KDocs Especiais
 
@@ -251,31 +252,31 @@ Podem ser combinados livremente dentro do texto de qualquer anotação `@kdocs:`
 
 URLs em qualquer anotação são convertidas em links clicáveis no balloon.
 
----
+***
 
 ## Balloon de Documentação
 
 Ao passar o mouse sobre um símbolo documentado, um balloon é exibido com:
 
-- **Badge de linguagem** - identifica visualmente a linguagem do arquivo
-- **Nome do símbolo** e tipo (função, classe, variável)
-- **Descrição** extraída do comentário
-- **Parâmetros** com tipos e descrições
-- **Retorno** com tipo e descrição
-- **Exceções / Erros** documentados
-- **Exemplos de uso** com syntax highlighting
-- **Metadados KDocs** (`@since`, `@author`, `[!ticket:]`, `[!due:]`)
-- **Locais de uso** do símbolo no arquivo (até 200 ocorrências escaneadas)
+*   **Badge de linguagem** - identifica visualmente a linguagem do arquivo
+*   **Nome do símbolo** e tipo (função, classe, variável)
+*   **Descrição** extraída do comentário
+*   **Parâmetros** com tipos e descrições
+*   **Retorno** com tipo e descrição
+*   **Exceções / Erros** documentados
+*   **Exemplos de uso** com syntax highlighting
+*   **Metadados KDocs** (`@since`, `@author`, `[!ticket:]`, `[!due:]`)
+*   **Locais de uso** do símbolo no arquivo (até 200 ocorrências escaneadas)
 
 O balloon usa debounce para evitar disparos acidentais e fecha automaticamente ao mover o cursor.
 
----
+***
 
 ## Cache LRU
 
 O KDocs mantém um cache LRU (`_DocCache`) com capacidade de **64 entradas**. Arquivos grandes com muitas definições são parseados uma única vez e os resultados ficam em cache até que o conteúdo do arquivo mude.
 
----
+***
 
 ## Configuração
 
@@ -283,13 +284,13 @@ O KDocs mantém um cache LRU (`_DocCache`) com capacidade de **64 entradas**. Ar
 |-------|--------|-----------|
 | `hover_docs` | `true` | Exibe o balloon ao passar o mouse |
 
----
+***
 
 ## Painel KDocs na Sidebar
 
 O painel **📚 KDocs** (Activity Bar → 📚) exibe uma navegação estruturada de todas as definições documentadas do arquivo ativo. Clique em qualquer entrada para ir à definição.
 
----
+***
 
 ## Compatibilidade
 

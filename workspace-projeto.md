@@ -4,7 +4,7 @@ Esta página cobre o conjunto de ferramentas voltadas à organização do **work
 
 Acesso à maioria delas: menu **Ferramentas → Workspace & Editor**.
 
----
+***
 
 ## Workspace Switcher (`src/ui/workspace_switcher.py`)
 
@@ -12,12 +12,12 @@ Atalho: `Ctrl+Shift+W` ou **Ferramentas → Workspace & Editor → Alternar Work
 
 Painel flutuante (700×480) para trocar rapidamente entre workspaces recentemente abertos.
 
-- Lista de workspaces recentes com ícone indicando o tipo detectado (Git, projeto Python, projeto JS/Node...)
-- Pré-visualização da árvore de diretórios ao passar o mouse sobre um item
-- Busca em tempo real por nome de pasta
-- Ações: abrir, remover da lista de recentes, abrir no explorador de arquivos do sistema
+*   Lista de workspaces recentes com ícone indicando o tipo detectado (Git, projeto Python, projeto JS/Node...)
+*   Pré-visualização da árvore de diretórios ao passar o mouse sobre um item
+*   Busca em tempo real por nome de pasta
+*   Ações: abrir, remover da lista de recentes, abrir no explorador de arquivos do sistema
 
----
+***
 
 ## Project Templates (`src/ui/project_templates.py`)
 
@@ -42,12 +42,12 @@ Cria projetos novos a partir de templates pré-definidos ou customizados pelo us
 
 ### Funcionalidades
 
-- Janela de criação (820×580) com preview da estrutura de arquivos antes de confirmar
-- **Variáveis de substituição** nos arquivos do template: `{{project_name}}`, `{{author}}`, `{{year}}` e outras, substituídas no momento da criação
-- Templates customizados: qualquer pasta pode ser salva como template novo
-- Suporte a **comandos pós-criação** (ex.: `git init`, `pip install -r requirements.txt`) executados automaticamente após gerar os arquivos
+*   Janela de criação (820×580) com preview da estrutura de arquivos antes de confirmar
+*   **Variáveis de substituição** nos arquivos do template: `{{project_name}}`, `{{author}}`, `{{year}}` e outras, substituídas no momento da criação
+*   Templates customizados: qualquer pasta pode ser salva como template novo
+*   Suporte a **comandos pós-criação** (ex.: `git init`, `pip install -r requirements.txt`) executados automaticamente após gerar os arquivos
 
----
+***
 
 ## ▶️ Code Runner Configurável (`src/ui/code_runner.py`)
 
@@ -61,12 +61,12 @@ Python, JavaScript, TypeScript, Ruby, PHP, Go, Rust, Java, Kotlin, Swift, Lua, P
 
 ### Funcionalidades
 
-- Editar o comando de execução de qualquer linguagem (por exemplo, trocar `python` por `python3.12` ou adicionar flags)
-- Argumentos extras e variáveis de ambiente específicas por linguagem
-- Timeout configurável por execução (evita que um script travado prenda o terminal indefinidamente)
-- Histórico de execuções com timestamp
+*   Editar o comando de execução de qualquer linguagem (por exemplo, trocar `python` por `python3.12` ou adicionar flags)
+*   Argumentos extras e variáveis de ambiente específicas por linguagem
+*   Timeout configurável por execução (evita que um script travado prenda o terminal indefinidamente)
+*   Histórico de execuções com timestamp
 
----
+***
 
 ## Macro Recorder (`src/ui/macro_recorder.py`)
 
@@ -76,13 +76,13 @@ Grava e reproduz sequências de teclas e ações do editor.
 
 ### Funcionalidades
 
-- Toolbar flutuante com botões Gravar / Parar / Reproduzir
-- Captura texto digitado, atalhos de teclado e navegação de cursor
-- Múltiplas macros nomeadas, com persistência em JSON
-- Reprodução com delay configurável (útil para visualizar a macro rodando passo a passo)
-- Importar/exportar macros como arquivo JSON, para compartilhar com outra instância do Codis
+*   Toolbar flutuante com botões Gravar / Parar / Reproduzir
+*   Captura texto digitado, atalhos de teclado e navegação de cursor
+*   Múltiplas macros nomeadas, com persistência em JSON
+*   Reprodução com delay configurável (útil para visualizar a macro rodando passo a passo)
+*   Importar/exportar macros como arquivo JSON, para compartilhar com outra instância do Codis
 
----
+***
 
 ## Key Remapper (`src/ui/key_remapper.py`)
 
@@ -100,7 +100,7 @@ Permite remapear qualquer atalho de teclado da aplicação. Os atalhos customiza
 
 Para redefinir um atalho: localize a ação na lista pesquisável, clique em **Capturar**, pressione a nova combinação desejada - a janela de captura (320×120) registra a combinação e a salva imediatamente.
 
----
+***
 
 ## Workspace Trust (`src/ui/workspace_trust.py`)
 
@@ -123,12 +123,12 @@ A lista de pastas confiáveis fica em `~/.codis/trusted_workspaces.json`. Uma ve
 
 > Este modelo é equivalente ao "Workspace Trust" do VS Code: protege contra a abertura descuidada de repositórios desconhecidos que poderiam, por exemplo, embutir um `.codis/plugins/malicioso.py` ou configurar um LSP apontando para um binário malicioso.
 
----
+***
 
 ## Panel Detach (`src/ui/panel_detach.py`)
 
 Gerencia o **destacamento** de painéis (Terminal, Output, Git, Debug, Regex, Problems) para janelas flutuantes independentes, arrastáveis e redimensionáveis.
 
-Antes da versão atual, o destacamento só funcionava com o modo K-UI ativo, pois a lógica vivia dentro do controlador holográfico. O `PanelDetachManager` foi extraído como uma classe independente, instanciada uma única vez na inicialização do `CodisApp`, e funciona tanto no modo clássico quanto no modo K-UI - incluindo a janela flutuante com moldura holográfica (`KFloatWindow`), que é reaproveitada de [K-UI](kui.md).
+Antes da versão atual, o destacamento só funcionava com o modo K-UI ativo, pois a lógica vivia dentro do controlador holográfico. O `PanelDetachManager` foi extraído como uma classe independente, instanciada uma única vez na inicialização do `CodisApp`, e funciona tanto no modo clássico quanto no modo K-UI - incluindo a janela flutuante com moldura holográfica (`KFloatWindow`), que é reaproveitada de [K-UI](kui).
 
 Compartilhar uma única instância entre os dois modos resolve um problema de UX: painéis destacados **não são fechados à força** quando o usuário alterna o K-UI ligado/desligado - eles continuam abertos normalmente.
